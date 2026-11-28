@@ -11,32 +11,26 @@
 
 #include "engine/include/ecs_core/component_manager.hpp"
 #include "engine/include/ecs_core/entity_manager.hpp"
+
 #include "engine/include/components/transform.hpp"
 #include "engine/include/components/mesh.hpp"
+#include "engine/include/components/camera.hpp"
+
 #include "engine/include/renderer/model_loader.hpp"
 #include "engine/include/renderer/interface.hpp"
 #include "engine/include/renderer/shader.hpp"
+
+#include "engine/include/core_system/orbit_camera_system.hpp"
 #include "engine/include/core_system/window.hpp"
 
 #include <iostream>
 #include <fstream>
 #include <sstream>
 #include <string>
+#include <algorithm>
 
 // Light Data
 //glm::vec3 lightPos = glm::vec3(-3.0f, 3.0f, 2.0f);
-
-// Camera Data
-/*
-float camRad = 5.0f;
-glm::vec3 camTarget = glm::vec3(0.0f, 0.0f, 0.0f);
-float camYaw = 0.0f;
-float camPitch = 45.0f;
-glm::vec3 cameraPos = glm::vec3(camRad * std::sin(glm::radians(camYaw)) * std::cos(glm::radians(camPitch)) + camTarget.x,
-                                camRad * std::sin(glm::radians(camPitch)) + camTarget.y,
-                                camRad * std::cos(glm::radians(camYaw)) * std::cos(glm::radians(camPitch)) + camTarget.z);
-float fieldOfView = 45.0f;
-*/
 
 /**
  * TEST BLOCK is code that will be temporary
@@ -55,7 +49,7 @@ int main() {
     SDL_Window * window = nullptr;
     SDL_GLContext glContext;
 
-    Window::createWindow(window, glContext);
+    Window::createWindow(&window, glContext);
     GuiInterface::createInterface(window, &glContext);
     unsigned int shaderProgram = Shader::createShader(
                                 "assets/shaders/vertex_shader.glsl",
@@ -72,6 +66,19 @@ int main() {
     ComponentManager components;
 
     ModelLoader modelLoader(shaderProgram);
+
+    // Create camera entity and attach components
+    const Entity cameraEntity = manager.CreateEntity();
+    components.AddComponent<Camera>(cameraEntity);
+    components.AddComponent<OrbitCamera>(cameraEntity);
+    components.AddComponent<ActiveCamera>(cameraEntity);
+    components.AddComponent<Transform>(
+        cameraEntity,
+        0.0f, 0.0f, 5.0f,
+        0.0f, 0.0f, 0.0f,
+        1.0f, 1.0f, 1.0f
+    );
+    OrbitCameraSystem orbitCameraSystem;
 
     const int numCubes = 100;
     // Creating each cube with a random color assinged
@@ -111,6 +118,11 @@ int main() {
         lastTime = currentTime;
         while (SDL_PollEvent(&event)) {
             ImGui_ImplSDL3_ProcessEvent(&event);
+            // Capture mouse inputs
+            if (!ImGui::GetIO().WantCaptureMouse || event.type == SDL_EVENT_MOUSE_MOTION || event.type == SDL_EVENT_MOUSE_BUTTON_UP) {
+                // Process mouse inputs for orbital camera system
+                orbitCameraSystem.ProcessEvent(components, event);
+            }
             if (event.type == SDL_EVENT_QUIT) {
                 isRunning = false;
             }
@@ -120,11 +132,20 @@ int main() {
                 }
             }
         }
+
     //=-----------------------------------------------------=//
 
         //=--------------TEST BLOCK--------------=//
+        // Get current window size and pass to camera data
+        int drawableWidth = 0;
+        int drawableHeight = 0;
+        SDL_GetWindowSizeInPixels(window, &drawableWidth, &drawableHeight);
+        glViewport(0, 0, drawableWidth, drawableHeight);
+        
+        // Update the orbital camera system
+        orbitCameraSystem.Update(components, drawableWidth, drawableHeight);
         // Get all entities to give a simple rotation animation
-        auto entities = components.GetEntitiesWith<Transform>();
+        auto entities = components.GetEntitiesWith<Transform, Mesh>();
         int i = 0;
         float totalTime = currentTime * 0.001f;
         for(Entity entity : entities) {
@@ -143,6 +164,9 @@ int main() {
         glUseProgram(shaderProgram);
         
         //=--------------TEST BLOCK--------------=//
+        // Get the active camera or throw error if there is none
+        const std::vector<Entity>& camera = components.GetEntitiesWith<Camera, ActiveCamera, Transform>();
+        if (camera.empty()) throw std::invalid_argument("No active camera exists!");
         // Model matrix with cube rotated 45 degrees
         // Get all entities with transform components, and render them
         for (Entity entity : entities) {
@@ -150,6 +174,7 @@ int main() {
             auto& mesh = components.GetComponent<Mesh>(entity);
 
             modelLoader.DrawMesh(transform, mesh);
+            modelLoader.DrawMesh(transform, mesh, components.GetComponent<Camera>(camera[0]));
         }
         //=--------------------------------------=//
 

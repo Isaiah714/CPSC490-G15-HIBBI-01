@@ -99,6 +99,28 @@ void ModelLoader::DrawMesh(Transform& transform, Mesh& mesh) {
     glDrawElements(GL_TRIANGLES, mesh.indices.size(), GL_UNSIGNED_INT, 0);
 }
 
+void ModelLoader::DrawMesh(Transform& transform, Mesh& mesh, const Camera& camera) {
+
+    glm::mat4 model = glm::mat4(1.0f);
+    model = glm::translate(model, glm::vec3(transform.xPos, transform.yPos, transform.zPos));
+    model = glm::rotate(model, glm::radians(transform.xRot), glm::vec3(0.0f, 1.0f, 0.0f));
+    model = glm::rotate(model, glm::radians(transform.yRot), glm::vec3(0.0f, 1.0f, 0.0f));
+    model = glm::rotate(model, glm::radians(transform.zRot), glm::vec3(0.0f, 1.0f, 0.0f));
+    model = glm::scale(model, glm::vec3(transform.xScale, transform.yScale, transform.zScale));
+
+    // Push matrices to shader
+    glUniformMatrix4fv(projLoc, 1, GL_FALSE, glm::value_ptr(camera.projection));
+    glUniformMatrix4fv(viewLoc, 1, GL_FALSE, glm::value_ptr(camera.view));
+    glUniformMatrix4fv(modelLoc, 1, GL_FALSE, glm::value_ptr(model));
+
+    glUniform3fv(colorLoc, 1, glm::value_ptr(mesh.color));
+    glUniform3fv(lightPosLoc, 1, glm::value_ptr(lightPos));
+
+    glBindVertexArray(mesh.VAO);
+
+    glDrawElements(GL_TRIANGLES, mesh.indices.size(), GL_UNSIGNED_INT, 0);
+}
+
 void ModelLoader::Cleanup() {
 
 }
