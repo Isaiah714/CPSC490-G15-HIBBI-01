@@ -15,69 +15,13 @@
 #include "engine/include/components/mesh.hpp"
 #include "engine/include/renderer/model_loader.hpp"
 #include "engine/include/renderer/interface.hpp"
+#include "engine/include/renderer/shader.hpp"
+#include "engine/include/core_system/window.hpp"
 
 #include <iostream>
 #include <fstream>
 #include <sstream>
 #include <string>
-
-const int WIDTH = 800;
-const int HEIGHT = 600;
-
-// Cube Data
-float vertices[] = {
-    // ===== FRONT FACE (Normals +Z) =====
-    // Position           // Normals
-    -0.5f, -0.5f,  0.5f,   0.0f,  0.0f,  1.0f, // Index 0 (Bottom-Left)
-     0.5f, -0.5f,  0.5f,   0.0f,  0.0f,  1.0f, // Index 1 (Bottom-Right)
-     0.5f,  0.5f,  0.5f,   0.0f,  0.0f,  1.0f, // Index 2 (Top-Right)
-    -0.5f,  0.5f,  0.5f,   0.0f,  0.0f,  1.0f, // Index 3 (Top-Left)
-    // ===== BACK FACE (Normals -Z) =====
-    -0.5f, -0.5f, -0.5f,   0.0f,  0.0f, -1.0f, // Index 4 (Bottom-Left)
-     0.5f, -0.5f, -0.5f,   0.0f,  0.0f, -1.0f, // Index 5 (Bottom-Right)
-     0.5f,  0.5f, -0.5f,   0.0f,  0.0f, -1.0f, // Index 6 (Top-Right)
-    -0.5f,  0.5f, -0.5f,   0.0f,  0.0f, -1.0f, // Index 7 (Top-Left)
-    // ===== TOP FACE (Normals +Y) =====
-    -0.5f,  0.5f,  0.5f,   0.0f,  1.0f,  0.0f, // Index 8 (Front-Left)
-     0.5f,  0.5f,  0.5f,   0.0f,  1.0f,  0.0f, // Index 9 (Front-Right)
-     0.5f,  0.5f, -0.5f,   0.0f,  1.0f,  0.0f, // Index 10 (Back-Right)
-    -0.5f,  0.5f, -0.5f,   0.0f,  1.0f,  0.0f, // Index 11 (Back-Left)
-    // ===== BOTTOM FACE (Normals -Y) =====
-    -0.5f, -0.5f,  0.5f,   0.0f, -1.0f,  0.0f, // Index 12 (Front-Left)
-     0.5f, -0.5f,  0.5f,   0.0f, -1.0f,  0.0f, // Index 13 (Front-Right)
-     0.5f, -0.5f, -0.5f,   0.0f, -1.0f,  0.0f, // Index 14 (Back-Left)
-    -0.5f, -0.5f, -0.5f,   0.0f, -1.0f,  0.0f, // Index 15 (Back-Right)
-    // ===== RIGHT FACE (Normals +X) =====
-     0.5f, -0.5f, -0.5f,   1.0f,  0.0f,  0.0f, // Index 16 (Back-Bottom)
-     0.5f,  0.5f, -0.5f,   1.0f,  0.0f,  0.0f, // Index 17 (Back-Top)
-     0.5f,  0.5f,  0.5f,   1.0f,  0.0f,  0.0f, // Index 18 (Front-Top)
-     0.5f, -0.5f,  0.5f,   1.0f,  0.0f,  0.0f, // Index 19 (Front-Bottom)
-    // ===== LEFT FACE (Normals -X) =====
-    -0.5f, -0.5f, -0.5f,  -1.0f,  0.0f,  0.0f, // Index 20 (Back-Bottom)
-    -0.5f,  0.5f, -0.5f,  -1.0f,  0.0f,  0.0f, // Index 21 (Back-Top)
-    -0.5f,  0.5f,  0.5f,  -1.0f,  0.0f,  0.0f, // Index 22 (Front-Top)
-    -0.5f, -0.5f,  0.5f,  -1.0f,  0.0f,  0.0f, // Index 23 (Front-Bottom)
-};
-unsigned int indices[] = {
-    // FRONT FACE
-    0, 1, 2,
-    0, 2, 3,
-    // BACK FACE
-    5, 4, 7,
-    5, 7, 6,
-    // TOP FACE
-    8, 9, 10,
-    8, 10, 11,
-    // BOTTOM FACE
-    12, 13, 14,
-    12, 14, 15,
-    // RIGHT FACE
-    19, 16, 17,
-    19, 17, 18,
-    // LEFT FACE
-    20, 23, 22,
-    20, 22, 21
-};
 
 // Light Data
 //glm::vec3 lightPos = glm::vec3(-3.0f, 3.0f, 2.0f);
@@ -95,115 +39,39 @@ float fieldOfView = 45.0f;
 */
 
 /**
- * @brief Compiles a shader from a given source file path
- * @param path The specified path to the shader, relative to the build path (e.g. ../assets/shaders)
- * @param type The shader type to be compiled (e.g. GL_VERTEX_SHADER, GL_FRAGMENT_SHADER)
- * @return The OpenGL ID for the successully created shader
+ * TEST BLOCK is code that will be temporary
+ * It can be removed completely if needed
+ * or replaced, do whatever you want with it
  */
-unsigned int createShader(std::string path, unsigned int type) {
-    std::ifstream shaderStream(path);
-    if (!shaderStream.is_open()) {
-        std::cerr << "Failed to open shader at " << path;
-    }
-    std::stringstream shaderSStream;
-    shaderSStream << shaderStream.rdbuf();
-    std::string shaderSourceStr = shaderSStream.str();
-    const GLchar* shaderSourceCStr = shaderSourceStr.c_str();
 
-    unsigned int shader = glCreateShader(type);
-    glShaderSource(shader, 1, &shaderSourceCStr, nullptr);
-    glCompileShader(shader);
-
-    int success;
-    glGetShaderiv(shader, GL_COMPILE_STATUS, &success);
-    if (!success) {
-        char infoLog[512];
-        glGetShaderInfoLog(shader, 512, nullptr, infoLog);
-        glDeleteShader(shader); 
-        std::cerr << "Shader Compilation Failed (" + path + "):\n" + std::string(infoLog);
-    }
-    return shader;
-}
+ /**
+  * Code labeled for loop cycle will get moved
+  * into the loop cycle file when the it is 
+  * implemented successfully
+  */
 
 int main() {
 
-    if (!SDL_Init(SDL_INIT_VIDEO)) {
-        std::cerr << "Error: Failed to initialize SDL3: " << SDL_GetError() << "\n";
-        return -1;
-    }
+    SDL_Window * window = nullptr;
+    SDL_GLContext glContext;
 
-    SDL_GL_SetAttribute(SDL_GL_CONTEXT_MAJOR_VERSION, 3);
-    SDL_GL_SetAttribute(SDL_GL_CONTEXT_MINOR_VERSION, 3);
-    SDL_GL_SetAttribute(SDL_GL_CONTEXT_PROFILE_MASK, SDL_GL_CONTEXT_PROFILE_CORE);
+    Window::createWindow(window, glContext);
+    GuiInterface::createInterface(window, &glContext);
+    unsigned int shaderProgram = Shader::createShader(
+                                "assets/shaders/vertex_shader.glsl",
+                                "assets/shaders/fragment_shader.glsl");
     
-    SDL_GL_SetAttribute(SDL_GL_DOUBLEBUFFER, 1);
-    SDL_GL_SetAttribute(SDL_GL_DEPTH_SIZE, 24);
-
-    SDL_Window* window = SDL_CreateWindow(
-        "Prototype",
-        WIDTH,
-        HEIGHT,
-        SDL_WINDOW_OPENGL | SDL_WINDOW_RESIZABLE 
-    );
-
-    if (!window) {
-        std::cerr << "Error: Failed to create SDL window: " << SDL_GetError() << "\n";
-        SDL_Quit();
-        return -1;
-    }
-
-    SDL_GLContext glContext = SDL_GL_CreateContext(window);
-    if (!glContext) {
-        std::cerr << "Error: Failed to create OpenGL context: " << SDL_GetError() << "\n";
-        SDL_DestroyWindow(window);
-        SDL_Quit();
-        return -1;
-    }
-    SDL_GL_MakeCurrent(window, glContext);
-
-    if (!gladLoadGLLoader((GLADloadproc)SDL_GL_GetProcAddress)) {
-        std::cerr << "Error: Failed to initialize Glad loader!\n";
-        SDL_GL_DestroyContext(glContext);
-        SDL_DestroyWindow(window);
-        SDL_Quit();
-        return -1;
-    }
-
-    std::cout << "OpenGL Version: " << glGetString(GL_VERSION) << "\n";
-    std::cout << "Renderer: " << glGetString(GL_RENDERER) << "\n";
-
-    Interface::createInterface(window, &glContext);
-
-    glViewport(0, 0, WIDTH, HEIGHT);
-
-    // Depth Culling
-    glEnable(GL_DEPTH_TEST);
-
-    // Initialize and Compile Shaders
-    unsigned int vertexShader = createShader("assets/shaders/vertex_shader.glsl", GL_VERTEX_SHADER);
-    unsigned int fragmentShader = createShader("assets/shaders/fragment_shader.glsl", GL_FRAGMENT_SHADER);
-
-    // Attach the shaders to the program
-    unsigned int shaderProgram = glCreateProgram();
-    glAttachShader(shaderProgram, vertexShader);
-    glAttachShader(shaderProgram, fragmentShader);
-    glLinkProgram(shaderProgram);
-
-    // Delete the shader resources after attaching
-    glDeleteShader(vertexShader);
-    glDeleteShader(fragmentShader);
-
+    //=--------------For loop cycle eventually--------------=//
     bool isRunning = true;
     SDL_Event event;
-
+    //=-----------------------------------------------------=//
+    
+    //=--------------TEST BLOCK--------------=//
     // Initialize entity manager and create 100 cube entities
     EntityManager manager;
     ComponentManager components;
 
     ModelLoader modelLoader(shaderProgram);
-
-    std::vector<float> vertexList(std::begin(vertices), std::end(vertices));
-    std::vector<unsigned int> indexList(std::begin(indices), std::end(indices));
 
     const int numCubes = 100;
     // Creating each cube with a random color assinged
@@ -227,15 +95,14 @@ int main() {
         );
 
         components.AddComponent<Transform>(cube, x, y, z, 0.0f, static_cast<float>(i * 10), 0.0f, 0.3f, 0.3f, 0.3f);
-        components.AddComponent<Mesh>(cube, vertexList, indexList, randomColor);
+        components.AddComponent<Mesh>(cube, cubeVertexList, cubeIndexList, randomColor);
         modelLoader.SetupMesh(components.GetComponent<Mesh>(cube));
     }
+    //=--------------------------------------=//
 
+    //=--------------For loop cycle eventually--------------=//
     // Variable needed for delta time
     Uint64 lastTime = SDL_GetTicks();
-
-    // Variable for Manipulation Menu Dropdown
-    int targetEntityID = 0;
 
     while (isRunning) {
         // Gives frame rate independency, prevents hardware from speeding up animations.
@@ -253,7 +120,9 @@ int main() {
                 }
             }
         }
+    //=-----------------------------------------------------=//
 
+        //=--------------TEST BLOCK--------------=//
         // Get all entities to give a simple rotation animation
         auto entities = components.GetEntitiesWith<Transform>();
         int i = 0;
@@ -267,12 +136,13 @@ int main() {
 
             i++;
         }
+        //=--------------------------------------=//
 
         glClearColor(0.12f, 0.20f, 0.25f, 1.0f);
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
-
         glUseProgram(shaderProgram);
-
+        
+        //=--------------TEST BLOCK--------------=//
         // Model matrix with cube rotated 45 degrees
         // Get all entities with transform components, and render them
         for (Entity entity : entities) {
@@ -281,13 +151,14 @@ int main() {
 
             modelLoader.DrawMesh(transform, mesh);
         }
+        //=--------------------------------------=//
 
-        Interface::displayInterface(manager, components, modelLoader);
+        GuiInterface::displayInterface(manager, components, modelLoader, entities);
+
         SDL_GL_SwapWindow(window);
     }
 
-    Interface::destroyInterface();
-
+    GuiInterface::destroyInterface();
     SDL_GL_DestroyContext(glContext);
     SDL_DestroyWindow(window);
     SDL_Quit();

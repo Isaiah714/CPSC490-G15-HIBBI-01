@@ -3,28 +3,36 @@
 #include "engine/include/renderer/interface.hpp"
 #include "engine/include/components/mesh.hpp"
 
-#include <SDL3/SDL.h>
-
-void Interface::createInterface(SDL_Window * window, SDL_GLContext * glContext) {
+void GuiInterface::createInterface(SDL_Window * window, SDL_GLContext * glContext) {
     IMGUI_CHECKVERSION();
-    ImGui::CreateContext();
-    io.ConfigFlags |= ImGuiConfigFlags_NavEnableKeyboard;     // Enable Keyboard Controls
-    io.ConfigFlags |= ImGuiConfigFlags_NavEnableGamepad;      // Enable Gamepad Controls
+    ImGuiContext * context = ImGui::CreateContext();
+    ImGui::SetCurrentContext(context);
+    io = &ImGui::GetIO();
+    io->ConfigFlags |= ImGuiConfigFlags_NavEnableKeyboard;     // Enable Keyboard Controls
+    io->ConfigFlags |= ImGuiConfigFlags_NavEnableGamepad;      // Enable Gamepad Controls
 
-    ImGuiStyle& style = ImGui::GetStyle();
+    /**
+     * This variable is unused, commneted it out
+     * just in case if it's needed later on
+     */
+    //ImGuiStyle& style = ImGui::GetStyle();
     ImGui::StyleColorsDark();
 
     ImGui_ImplSDL3_InitForOpenGL(window, glContext);
     ImGui_ImplOpenGL3_Init();
 }
 
-void Interface::displayInterface(EntityManager & manager,
+void GuiInterface::displayInterface(EntityManager & manager,
                                  ComponentManager & components,
-                                 ModelLoader & modelLoader) {
+                                 ModelLoader & modelLoader,
+                                 std::vector<Entity> & entities) {
     ImGui_ImplOpenGL3_NewFrame();
     ImGui_ImplSDL3_NewFrame();
     ImGui::NewFrame();
     ImGui::BeginMainMenuBar();
+
+    // Variable for Manipulation Menu Dropdown
+    int targetEntityID = 0;
 
     if (ImGui::BeginMenu("Insert")) {
         if (ImGui::MenuItem("Cube")) {
@@ -73,7 +81,7 @@ void Interface::displayInterface(EntityManager & manager,
     }
 
 	ImGui::Separator();
-    ImGui::Text("%.1f FPS", io.Framerate);
+    ImGui::Text("%.1f FPS", io->Framerate);
     ImGui::EndMainMenuBar();
     ImGui::Render();
     ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
@@ -82,7 +90,7 @@ void Interface::displayInterface(EntityManager & manager,
 /**
  * @brief calls all ImGui functions to destroy its context and cleanup
  */
-void Interface::destroyInterface() {
+void GuiInterface::destroyInterface() {
     ImGui_ImplOpenGL3_Shutdown();
     ImGui_ImplSDL3_Shutdown();
     ImGui::DestroyContext();
