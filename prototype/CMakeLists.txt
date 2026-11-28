@@ -71,7 +71,6 @@ if(NOT imgui_FOUND)
     add_library(imgui::imgui ALIAS imgui)
 endif()
 
-# Only glob your own source directories (never the whole project tree including build/)
 file(GLOB_RECURSE ENGINE_SOURCES CONFIGURE_DEPENDS
     "${CMAKE_CURRENT_SOURCE_DIR}/engine/*.cpp"
     "${CMAKE_CURRENT_SOURCE_DIR}/src/*.cpp"
