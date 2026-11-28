@@ -36,12 +36,16 @@
  * TEST BLOCK is code that will be temporary
  * It can be removed completely if needed
  * or replaced, do whatever you want with it
+ * 
+ *  - Isaiah 
  */
 
  /**
   * Code labeled for loop cycle will get moved
   * into the loop cycle file when the it is 
   * implemented successfully
+  * 
+  *  - Isaiah 
   */
 
 int main() {
