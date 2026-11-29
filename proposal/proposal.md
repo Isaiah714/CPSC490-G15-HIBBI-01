@@ -66,6 +66,20 @@ ECS frameworks can be a more direct comparison to our project. Libraries like Fl
 | P1 Giving the developers an idea of the core features in the proposed game development framework can be challenging, particularly when showcasing its rendering capabilities, interactive gameplay, and world creation features. A functional demo is needed to validate the framework's usability, demonstrate its performance, and illustrate what developers can achieve in our proposed engine. | Game Demo ([#25](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/25)) |
 | P2 Developers looking for lightweight adaptable game development frameworks face trade-offs with lower level tools that may require substantial custom implementation and comprehensive game engines that provide more functionality than necessary for a project. This creates a need for a framework that supports efficient game development, cross platform compatibility, flexible rendering, and accessible world creation | Game Engine ([#24](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/24)) |
 
+**P1 – Game Demo**
+
+Describing what the features are and the functionality of them in a game engine doesn’t demonstrate that they can work together and how they do so. As systems and features are added and that number increases, complexity is added that cannot always be identified by looking at individual features. Also, doing technical demonstrations may prove that certain features work but doesn’t demonstrate that they can be used to complete a complete game. In addition, showing the features of a game engine does not demonstrate the ECS architecture at work or the performance under realistic conditions.
+
+A game demo solves these problems. A functioning game provides a way to demonstrate how different features and components integrate and interact with each other. It shows that the game engine can be used for its intended purpose and provides enough functionally to support a development workflow. It also shows the ECS in action and provides a more realistic workload since a game requires more than just displaying objects since entities must be able to interact with each other. This requires multiple systems to process and modify entity data. This realistic workload that is shown in the game also provides one for measuring performance.
+
+**P2 – Game Engine**
+
+General purpose game engines can introduce complexity and resource limitations due to being designed to support a wide range of games and development workflow. There are developers that may not need all the features that come along with the complexity and resource limitations. These developers might have hardware limitations such as CPU, RAM, Memory bandwidth and cache, GPU, and storage. The CPU handles the game logic, updates the entities, and processes the inputs its workload increases as the number of entities increases which lower powered CPUs will struggle with. Limited RAM can restrict the complexity and size of games that can be developed. GPU limitations, such as integrated graphics that share system memory with the CPU, can restrict the type of rendering workloads and complexity rendering techniques that those hardware can use. Traditional object oriented design approaches seen in commercial game engines have drawbacks such as inefficient memory access patterns when processing large amounts of entities that impact constrained hardware.
+
+Our game engine hopes to solve those problems. Our specialized game engine hopes to provide the features that are suited for the specific task. It also will use the ECS architecture  and Data Oriented Design to improve data locality and unnecessary memory access to help with constrained hardware.
+
+
+
 ## 2. Goals and Objectives
 
 - **Goal 1: Game Demo** [epic:https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/25]
