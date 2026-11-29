@@ -98,18 +98,59 @@ lot of bloat and does not meet our core goal.
 
 ### Environment & Resources
 
-Framework: OpenGL 3.3 - The oldest version that supports modern features where we can implement the rendering pipline less tedious
+Framework: OpenGL 3.3
+
+OpenGL is a cross-platform graphics API used to communicate with computers graphics hardware. Rendering systems in a game engine are responsible for taking information about a game world and converting it into an image that is displayed on a screen. This information can be entities position, textures, lighting, geometry, and camera information. OpenGL provides the functionality needed to perform the rendering system process. It also provides an interface for communicating with the GPU and performing operations.
+
+We chose OpenGL 3.3 specifically because it is the oldest version that supports modern features where we can implement the rendering pipeline less tedious by supporting programmable graphics pipeline through shaders. Older graphic APIs have rendering operations handled through predefined functionality. This is not the case with more modern OpenGL versions which use shaders that control how vertices are transformed and how pixels are shaded and developers just write the shaders. It also features instanced rendering which reduces overhead associated with individual draw calls by allowing multiple geometry instances to be drawn using shared geometry data. This is very relevant in entity dense games since it helps optimize them.
+
+There are two main alternatives that we decided not to go with. They are DirectX12 and Vulkan. DirectX12 offers a low-level graphics API and allows control over GPU operations. We decided against it because it is a more demanding implementation and resource management model and because it is primarily associated with Windows. Vulkan offers a modern low level graphics API with GPU resource management. It also introduces far more implementation complexity than we felt was needed for this project, so we decided against that one as well. We felt that OpenGL 3.3 offers a balance between control over the rendering pipeline and implementation complexity. Due to having less complexity, we can dedicate more development time to the ECS architecture. In addition, unlike DirectX 12, it is also cross platform which supports different operating systems. 
 
 Language: C++26 - Have all latest features available and use them when helpful
 
+We chose C++ since it allows us to control how data is stored and allocated, which is important for ECS and Data Oriented Design. C++ allows us to reduce allocation overhead and improve memory locality. Due to it being compiled into native machine code and providing opportunities for optimization at compile time, it will allow us to avoid unnecessary runtime overhead. This will be helpful for constrained hardware with limited CPU and memory budgets. C++ also allows us to implement the Data Oriented Design. We decided on the C++ 26 version it will allow us to take advantage of newer language features where compiler support permits.
+
+Alternative languages were C and C#. C provides very low level control along with minimal runtime overhead but it also requires more manual management. C# has a strong development environment and ecosystem but has the disadvantage of runtime and garbage collection.
+
 Build Tool: CMake - versions 3.3-4.0, is going to be used to build the project
 
-Libraries...                      
-GLM (OpenGL Mathematics) - to have to ability to call mathematic operations without having manually do calculations        
-Glad - provides pointers to the OpenGL framwork        
-SDL3 (Simple DirecMedia Layer) - Handle player input, window events, and audio      
-Assimp (Open Asset Import Library) - To be able to load in assets    
-stb_image - Provides a more practical way to render textures onto meshes
+CMake is a cross-platform build-system generation tool that is used to configure software projects and generate build files. It allows us to generate build files for different development environments and build systems. This means we can just define the project structure and build requirements in a file instead of specifying manually how every source file should be compiled and linked. This is useful since game engines contain multiple independent parts and it will become increasingly difficult to manually compile and link each source file.
+
+We chose CMake over alternatives such as Visual Studio project files, Bazel, and Meson. We decided against Visual studio because it’s less convenient for cross-platform development. Bazel seemed overly complex for this project. We decided against Meson because CMake seemed to have a better C++ ecosystem and higher lever configuration system than Meson. 
+
+Libraries...
+GLM (OpenGL Mathematics)
+
+GLM is a mathematics library that is designed to work with OpenGL and graphics applications. Computer graphics has many mathematical types and operations commonly used that are essential for a game engine. Nearly every subsystem in a game engine needs to perform mathematical calculations. GLM provides these mathematical types and operations such as vectors, transformations, matrices, quaternions, interpolation, and projection. This gives us the ability to call mathematic operations without having to manually do calculations. This will reduce the possibility of introducing mathematical errors.
+
+There are a few other alternatives. DirectXMath does have a similar functionality, but it’s mostly designed for Microsoft’s graphics ecosystem. Eigen is very powerful but seemed to have far more functionality than our focused project requires. We also had the option of implementing our own custom vectors and matrix classes, but we quickly decided against that since it would increase the time for development and testing. GLM provides the functionality and integration with OpenGL we require in a library.
+
+
+Glad - provides pointers to the OpenGL framework
+
+We needed a function loader and we decided on GLAD. GLAD generates and provides function declaration and loaded function pointers used to allow access to the OpenGL functions since not all functions are available to all programs. That access depends on the operating system, graphics driver, and OpenGL implementation so without GLAD we would need to deal with platform specific methods to use OpenGL function pointers. GLAD provides access to them while reducing complexity and increasing portability.
+
+There is one other alternative that we considered and that was GLEW (OpenGL Extension Wrangler Library). It provides access to OpenGL functions. We decided to go with GLAD over Glew because it allows us to generate a loader for a specific OpenGL version and extension. 
+
+SDL3 (Simple DirectMedia Layer) - Handle player input, window events, and audio
+
+SDL3 is a cross-platform development library that provides functionality for interacting with operating systems and hardware. Game development has functionality that is necessary for running a game but isn’t directly tied to the game’s internal logic which SDL3 handles. The game engine needs to interact both with the player and parts of the computer it is running on such as window events, input, audio, and more. SDL3 allows us to not have to implement separate operating system specific functionality and keep API consistent.
+
+The alternatives included GLFW and SFML. GLFW is focused on windows and input but less so when it comes to audio. SFML provides graphics, audio, and input but would give us less control over our own renderer.
+
+Assimp (Open Asset Import Library) - To be able to load in assets
+
+Assimp is an asset importing library designed to import 3D models and their associated data from various asset formats. Assets from external software, such as 3D modeling applications, need to be converted into a format the game engine can understand and use which Assimp does for us. Without a way to import 3D models using an asset import library, we would need to implement separate parsers for every model format we want to support since different 3D modeling software files use different formats.
+
+Alternative asset importing libraries are gITF, FBX SDX, or OBJ only loaders. We decided against gIFT, even though it has a strong ecosystem and is modern, because its very specialized and limits the formats our engine can import. FBX SDK does provide support for Autodesk but introduces dependencies on that ecosystem in which licensing is expensive. An OBJ only loader is simple, but it also limits the formats and asset information that would be available to our engine. 
+
+stb_image
+
+We need a way for our game engine to load textures and apply them onto 3D models and stb_image provides that way. It is a lightweight image loading library. It will convert image files that aren’t immediately usable into raw pixel data so that it can be used by OpenGL. It supports common image formats such as PNG, JPEG, GIF, BMP, and TGA. 
+
+
+Alternatives to stb_image are FreeImage and SDL_image. FeeImage is larger and does provide lots of image format support. SDL_image is an extension library for SDL which we already use. We decided to go with stb_image over the alternatives since is it is relatively small and easy to integrate and it allows us to control when image decoding happens and how that data is stored and uploaded. 
+
 
 ### Diagrams
 
