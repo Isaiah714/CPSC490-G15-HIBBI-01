@@ -177,7 +177,6 @@ int main() {
             auto& transform = components.GetComponent<Transform>(entity);
             auto& mesh = components.GetComponent<Mesh>(entity);
 
-            modelLoader.DrawMesh(transform, mesh);
             modelLoader.DrawMesh(transform, mesh, components.GetComponent<Camera>(camera[0]));
         }
         //=--------------------------------------=//

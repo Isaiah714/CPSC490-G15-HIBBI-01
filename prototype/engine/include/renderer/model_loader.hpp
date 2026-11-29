@@ -14,7 +14,6 @@ class ModelLoader {
         ModelLoader(unsigned int shader);
         ~ModelLoader();
         void SetupMesh(Mesh& mesh);
-        void DrawMesh(Transform& transform, Mesh& mesh);
         void DrawMesh(Transform& transform, Mesh& mesh, const Camera& camera);
         void LoadModel(const std::string& path);
     private:
