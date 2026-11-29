@@ -1,4 +1,4 @@
-#include "engine/core_system/orbit_camera_system.hpp"
+#include "engine/include/core_system/orbit_camera_system.hpp"
 
 #include <algorithm>
 #include <cmath>
@@ -6,8 +6,8 @@
 
 #include <glm/gtc/matrix_transform.hpp>
 
-#include "engine/components/camera.hpp"
-#include "engine/components/transform.hpp"
+#include "engine/include/components/camera.hpp"
+#include "engine/include/components/transform.hpp"
 
 /**
  * @brief Poll and process SDL input events to rotate, pan, and zoom the orbtal camera

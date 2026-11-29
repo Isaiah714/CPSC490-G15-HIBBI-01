@@ -5,9 +5,9 @@
 #include <glm/glm.hpp>
 #include <string>
 
-#include "engine/components/camera.hpp"
-#include "engine/components/transform.hpp"
-#include "engine/components/mesh.hpp"
+#include "engine/include/components/camera.hpp"
+#include "engine/include/components/transform.hpp"
+#include "engine/include/components/mesh.hpp"
 
 class ModelLoader {
     public:

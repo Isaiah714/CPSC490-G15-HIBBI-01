@@ -2,7 +2,7 @@
 
 #include <SDL3/SDL.h>
 
-#include "engine/ecs_core/component_manager.hpp"
+#include "engine/include/ecs_core/component_manager.hpp"
 
 class OrbitCameraSystem {
 public:
