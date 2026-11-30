@@ -9,9 +9,11 @@ uniform mat4 u_Projection;
 
 out vec3 Normal;
 out vec3 FragPos;
+out vec3 LocalPos;
 
 void main()
 {
+    LocalPos = aPos;
     Normal = mat3(transpose(inverse(u_Model))) * aNormal;
     FragPos = vec3(u_Model * vec4(aPos, 1.0));
 

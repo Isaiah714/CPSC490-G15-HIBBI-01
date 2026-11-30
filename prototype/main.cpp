@@ -70,12 +70,14 @@ int main() {
     ComponentManager components;
 
     ModelLoader modelLoader(shaderProgram);
+    modelLoader.hasTexture = true;
 
     // Create camera entity and attach components
     const Entity cameraEntity = manager.CreateEntity();
     components.AddComponent<Camera>(cameraEntity);
     components.AddComponent<OrbitCamera>(cameraEntity);
     components.AddComponent<ActiveCamera>(cameraEntity);
+    components.AddComponent<Texture>(cameraEntity);
     components.AddComponent<Transform>(
         cameraEntity,
         0.0f, 0.0f, 5.0f,
@@ -83,6 +85,8 @@ int main() {
         1.0f, 1.0f, 1.0f
     );
     OrbitCameraSystem orbitCameraSystem;
+
+    unsigned int cubeTexID = modelLoader.loadTexture("assets/textures/Dark_Cloudy_Sky.jpg");
 
     const int numCubes = 100;
     // Creating each cube with a random color assinged
@@ -107,6 +111,7 @@ int main() {
 
         components.AddComponent<Transform>(cube, x, y, z, 0.0f, static_cast<float>(i * 10), 0.0f, 0.3f, 0.3f, 0.3f);
         components.AddComponent<Mesh>(cube, cubeVertexList, cubeIndexList, randomColor);
+        components.AddComponent<Texture>(cube, cubeTexID);
         modelLoader.SetupMesh(components.GetComponent<Mesh>(cube));
     }
     //=--------------------------------------=//
@@ -176,8 +181,9 @@ int main() {
         for (Entity entity : entities) {
             auto& transform = components.GetComponent<Transform>(entity);
             auto& mesh = components.GetComponent<Mesh>(entity);
+            auto& texture = components.GetComponent<Texture>(entity);
 
-            modelLoader.DrawMesh(transform, mesh, components.GetComponent<Camera>(camera[0]));
+            modelLoader.DrawMesh(transform, mesh, components.GetComponent<Camera>(camera[0]), texture);
         }
         //=--------------------------------------=//
 

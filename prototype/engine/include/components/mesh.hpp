@@ -76,9 +76,18 @@ inline const std::vector<float> cubeVertexList(std::begin(cubeVertices), std::en
 inline const std::vector<unsigned int> cubeIndexList(std::begin(cubeIndices), std::end(cubeIndices));
 
 struct Mesh {
+    Mesh() = default;
+    inline Mesh(std::vector<float> verts, std::vector<unsigned int> idx, glm::vec3 col)
+            : vertices(std::move(verts)), indices(std::move(idx)), color(col) {}
     std::vector<float> vertices;
     std::vector<unsigned int> indices;
+    std::vector<float> UV;
     glm::vec3 color;
 
     unsigned int VAO, VBO, EBO;
+};
+
+struct Texture {
+    unsigned int ID = 0;
+    std::string path;
 };

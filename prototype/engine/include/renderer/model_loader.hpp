@@ -14,8 +14,15 @@ class ModelLoader {
         ModelLoader(unsigned int shader);
         ~ModelLoader();
         void SetupMesh(Mesh& mesh);
-        void DrawMesh(Transform& transform, Mesh& mesh, const Camera& camera);
+        void DrawMesh(Transform& transform, Mesh& mesh, const Camera& camera, Texture& texture);
         void LoadModel(const std::string& path);
+        unsigned int loadTexture(const char* path);
+
+        /**
+         * I declared this here as a temporary solution, delete if necessary.
+         * - Isaiah
+         */
+        bool hasTexture;
     private:
 	unsigned int shaderProgram;
         void Cleanup();
@@ -24,4 +31,5 @@ class ModelLoader {
 
         unsigned int modelLoc, viewLoc, projLoc;
         unsigned int colorLoc, lightPosLoc;
+        unsigned int textureLoc, textureScaleLoc;
 };

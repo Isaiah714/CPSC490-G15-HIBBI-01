@@ -38,7 +38,7 @@ void GuiInterface::displayInterface(EntityManager & manager,
         if (ImGui::MenuItem("Cube")) {
             Entity newCube = manager.CreateEntity();
             components.AddComponent<Transform>(newCube, 0.0, 0.0, 0.0, 0.0, 45.0, 0.0, 1.0, 1.0, 1.0);
-            components.AddComponent<Mesh>(newCube, cubeVertexList, cubeIndexList, glm::vec3(1, 0, 0));
+            //components.AddComponent<Mesh>(newCube, cubeVertexList, cubeIndexList, glm::vec3(1, 0, 0));
             modelLoader.SetupMesh(components.GetComponent<Mesh>(newCube));
         }
         ImGui::EndMenu();
