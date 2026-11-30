@@ -212,7 +212,7 @@ The camera portion of the build combines the `Camera`, `OrbitCamera`, `ActiveCam
 \
 ![Loop Cycle Diagram](../docs/design/Diagrams/loop_cycle.png)
 
-*Figure 3 - Loop cycle diagram of the engine is going to run its rendering system frame rate and states. The diagram illustrates a step by step sequence of the process that is going to take place when the renderer is running.
+*Figure 3 - Loop cycle diagram of the engine is going to run its rendering system frame rate and states. The diagram illustrates a step by step sequence of the process that is going to take place when the renderer is running.*
 
 The first node that you see is time synchronization. What this is going to do is the engine will force the computer running the engine to render the frames at a fixed interval of time. Some computers that run this engine can make calculation too fast or too slow. This causes the engine to either run too fast or too slow. So adding fixed time interval will fix that issue so the engine can run consistently on most the computer it runs on. To get into specifics, the engine will grab a resolution clock from the operating system and perform a time interval calcuation to use as a small cooldown before updating the next frame.
 
