@@ -4,9 +4,15 @@
 #include <vector>
 #include <glm/glm.hpp>
 #include <string>
+#include <unordered_map>
 
 #include "engine/components/transform.hpp"
 #include "engine/components/mesh.hpp"
+
+struct MeshStorage {
+    std::vector<float> vertices;
+    std::vector<unsigned int> indices;
+};
 
 class ModelLoader {
     public:
@@ -15,12 +21,11 @@ class ModelLoader {
         void SetupMesh(Mesh& mesh);
         void DrawMesh(Transform& transform, Mesh& mesh);
         void LoadModel(const std::string& path, Mesh& mesh);
+
     private:
 	unsigned int shaderProgram;
         void Cleanup();
-
-        std::vector<float> vertices;
-        std::vector<unsigned int> indices;
+        std::unordered_map<std::string, MeshStorage> modelDictionary;
 
         float camRad = 5.0f;
         glm::vec3 camTarget = glm::vec3(0.0f, 0.0f, 0.0f);

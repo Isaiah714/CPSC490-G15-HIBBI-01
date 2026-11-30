@@ -33,74 +33,73 @@ ModelLoader::~ModelLoader() {
 void ModelLoader::LoadModel(const std::string& path, Mesh& mesh)
 {
     Assimp::Importer importer;
-
-    const aiScene* scene = importer.ReadFile(
-        path,
-        aiProcess_Triangulate |
-        aiProcess_GenNormals |
-        aiProcess_JoinIdenticalVertices |
-        aiProcess_FlipUVs
-    );
-
-    if (!scene || !scene->mRootNode ||
-        (scene->mFlags & AI_SCENE_FLAGS_INCOMPLETE))
+    if(modelDictionary.find(path) == modelDictionary.end())
     {
-        std::cerr << "Failed to load model: "
-                  << importer.GetErrorString() << '\n';
-        return;
-    }
+            const aiScene* scene = importer.ReadFile(
+                path,
+                aiProcess_Triangulate |
+                aiProcess_GenNormals |
+                aiProcess_JoinIdenticalVertices |
+                aiProcess_FlipUVs
+            );
 
-    vertices.clear();
-    indices.clear();
-
-    for (unsigned int i = 0; i < scene->mNumMeshes; ++i)
-    {
-        aiMesh* importedMesh = scene->mMeshes[i];
-
-        unsigned int vertexOffset =
-            static_cast<unsigned int>(vertices.size() / 8);
-
-        // Vertices
-        for (unsigned int j = 0; j < importedMesh->mNumVertices; ++j)
-        {
-            // Position
-            vertices.push_back(importedMesh->mVertices[j].x);
-            vertices.push_back(importedMesh->mVertices[j].y);
-            vertices.push_back(importedMesh->mVertices[j].z);
-
-            // Normal
-            vertices.push_back(importedMesh->mNormals[j].x);
-            vertices.push_back(importedMesh->mNormals[j].y);
-            vertices.push_back(importedMesh->mNormals[j].z);
-
-            // UV
-            /*
-            if (importedMesh->HasTextureCoords(0))
+            if (!scene || !scene->mRootNode ||
+                (scene->mFlags & AI_SCENE_FLAGS_INCOMPLETE))
             {
-                vertices.push_back(importedMesh->mTextureCoords[0][j].x);
-                vertices.push_back(importedMesh->mTextureCoords[0][j].y);
+                std::cerr << "Failed to load model: "
+                          << importer.GetErrorString() << '\n';
+                return;
             }
-            else
+
+            for (unsigned int i = 0; i < scene->mNumMeshes; ++i)
             {
-                vertices.push_back(0.0f);
-                vertices.push_back(0.0f);
-            }
-            */
+                aiMesh* importedMesh = scene->mMeshes[i];
+
+                unsigned int vertexOffset =
+                    static_cast<unsigned int>(modelDictionary[path].vertices.size() / 8);
+
+                // Vertices
+                for (unsigned int j = 0; j < importedMesh->mNumVertices; ++j)
+                {
+                    // Position
+                    modelDictionary[path].vertices.push_back(importedMesh->mVertices[j].x);
+                    modelDictionary[path].vertices.push_back(importedMesh->mVertices[j].y);
+                    modelDictionary[path].vertices.push_back(importedMesh->mVertices[j].z);
+
+                    // Normal
+                    modelDictionary[path].vertices.push_back(importedMesh->mNormals[j].x);
+                    modelDictionary[path].vertices.push_back(importedMesh->mNormals[j].y);
+                    modelDictionary[path].vertices.push_back(importedMesh->mNormals[j].z);
+
+                    // UV
+                    /*
+                    if (importedMesh->HasTextureCoords(0))
+                    {
+                        vertices.push_back(importedMesh->mTextureCoords[0][j].x);
+                        vertices.push_back(importedMesh->mTextureCoords[0][j].y);
+                    }
+                    else
+                    {
+                        vertices.push_back(0.0f);
+                        vertices.push_back(0.0f);
+                    }
+                    */
+                }
+
+                // Indices
+                for (unsigned int j = 0; j < importedMesh->mNumFaces; ++j)
+                {
+                    const aiFace& face = importedMesh->mFaces[j];
+
+                    for (unsigned int k = 0; k < face.mNumIndices; ++k)
+                    {
+                        modelDictionary[path].indices.push_back(face.mIndices[k] + vertexOffset);
+                    }
+                }
         }
 
-        // Indices
-        for (unsigned int j = 0; j < importedMesh->mNumFaces; ++j)
-        {
-            const aiFace& face = importedMesh->mFaces[j];
-
-            for (unsigned int k = 0; k < face.mNumIndices; ++k)
-            {
-                indices.push_back(face.mIndices[k] + vertexOffset);
-            }
-        }
-
-	mesh.vertices = vertices;
-	mesh.indices = indices;
+	mesh.vertices = modelDictionary[path].vertices;
+	mesh.indices = modelDictionary[path].indices;
     }
 }
 
