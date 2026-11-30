@@ -98,8 +98,8 @@ void ModelLoader::LoadModel(const std::string& path, Mesh& mesh)
                 }
         }
 
-	mesh.vertices = modelDictionary[path].vertices;
-	mesh.indices = modelDictionary[path].indices;
+	mesh.vertices = &modelDictionary[path].vertices;
+	mesh.indices = &modelDictionary[path].indices;
     }
 }
 
@@ -115,10 +115,10 @@ void ModelLoader::SetupMesh(Mesh& mesh) {
     glBindVertexArray(mesh.VAO);
 
     glBindBuffer(GL_ARRAY_BUFFER, mesh.VBO);
-    glBufferData(GL_ARRAY_BUFFER, mesh.vertices.size() * sizeof(float), mesh.vertices.data(), GL_STATIC_DRAW);
+    glBufferData(GL_ARRAY_BUFFER, mesh.vertices->size() * sizeof(float), mesh.vertices->data(), GL_STATIC_DRAW);
 
     glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, mesh.EBO);
-    glBufferData(GL_ELEMENT_ARRAY_BUFFER, mesh.indices.size() * sizeof(unsigned int), mesh.indices.data(), GL_STATIC_DRAW);
+    glBufferData(GL_ELEMENT_ARRAY_BUFFER, mesh.indices->size() * sizeof(unsigned int), mesh.indices->data(), GL_STATIC_DRAW);
 
     // Pass vertex position attribute with span and size matching the cube vertex layout
     glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 6 * sizeof(float), (void*) 0);
@@ -164,7 +164,7 @@ void ModelLoader::DrawMesh(Transform& transform, Mesh& mesh) {
 
     glBindVertexArray(mesh.VAO);
 
-    glDrawElements(GL_TRIANGLES, mesh.indices.size(), GL_UNSIGNED_INT, 0);
+    glDrawElements(GL_TRIANGLES, mesh.indices->size(), GL_UNSIGNED_INT, 0);
 }
 
 void ModelLoader::Cleanup() {

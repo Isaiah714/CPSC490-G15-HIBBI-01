@@ -26,61 +26,6 @@
 const int WIDTH = 800;
 const int HEIGHT = 600;
 
-// Cube Data
-float vertices[] = {
-    // ===== FRONT FACE (Normals +Z) =====
-    // Position           // Normals
-    -0.5f, -0.5f,  0.5f,   0.0f,  0.0f,  1.0f, // Index 0 (Bottom-Left)
-     0.5f, -0.5f,  0.5f,   0.0f,  0.0f,  1.0f, // Index 1 (Bottom-Right)
-     0.5f,  0.5f,  0.5f,   0.0f,  0.0f,  1.0f, // Index 2 (Top-Right)
-    -0.5f,  0.5f,  0.5f,   0.0f,  0.0f,  1.0f, // Index 3 (Top-Left)
-    // ===== BACK FACE (Normals -Z) =====
-    -0.5f, -0.5f, -0.5f,   0.0f,  0.0f, -1.0f, // Index 4 (Bottom-Left)
-     0.5f, -0.5f, -0.5f,   0.0f,  0.0f, -1.0f, // Index 5 (Bottom-Right)
-     0.5f,  0.5f, -0.5f,   0.0f,  0.0f, -1.0f, // Index 6 (Top-Right)
-    -0.5f,  0.5f, -0.5f,   0.0f,  0.0f, -1.0f, // Index 7 (Top-Left)
-    // ===== TOP FACE (Normals +Y) =====
-    -0.5f,  0.5f,  0.5f,   0.0f,  1.0f,  0.0f, // Index 8 (Front-Left)
-     0.5f,  0.5f,  0.5f,   0.0f,  1.0f,  0.0f, // Index 9 (Front-Right)
-     0.5f,  0.5f, -0.5f,   0.0f,  1.0f,  0.0f, // Index 10 (Back-Right)
-    -0.5f,  0.5f, -0.5f,   0.0f,  1.0f,  0.0f, // Index 11 (Back-Left)
-    // ===== BOTTOM FACE (Normals -Y) =====
-    -0.5f, -0.5f,  0.5f,   0.0f, -1.0f,  0.0f, // Index 12 (Front-Left)
-     0.5f, -0.5f,  0.5f,   0.0f, -1.0f,  0.0f, // Index 13 (Front-Right)
-     0.5f, -0.5f, -0.5f,   0.0f, -1.0f,  0.0f, // Index 14 (Back-Left)
-    -0.5f, -0.5f, -0.5f,   0.0f, -1.0f,  0.0f, // Index 15 (Back-Right)
-    // ===== RIGHT FACE (Normals +X) =====
-     0.5f, -0.5f, -0.5f,   1.0f,  0.0f,  0.0f, // Index 16 (Back-Bottom)
-     0.5f,  0.5f, -0.5f,   1.0f,  0.0f,  0.0f, // Index 17 (Back-Top)
-     0.5f,  0.5f,  0.5f,   1.0f,  0.0f,  0.0f, // Index 18 (Front-Top)
-     0.5f, -0.5f,  0.5f,   1.0f,  0.0f,  0.0f, // Index 19 (Front-Bottom)
-    // ===== LEFT FACE (Normals -X) =====
-    -0.5f, -0.5f, -0.5f,  -1.0f,  0.0f,  0.0f, // Index 20 (Back-Bottom)
-    -0.5f,  0.5f, -0.5f,  -1.0f,  0.0f,  0.0f, // Index 21 (Back-Top)
-    -0.5f,  0.5f,  0.5f,  -1.0f,  0.0f,  0.0f, // Index 22 (Front-Top)
-    -0.5f, -0.5f,  0.5f,  -1.0f,  0.0f,  0.0f, // Index 23 (Front-Bottom)
-};
-unsigned int indices[] = {
-    // FRONT FACE
-    0, 1, 2,
-    0, 2, 3,
-    // BACK FACE
-    5, 4, 7,
-    5, 7, 6,
-    // TOP FACE
-    8, 9, 10,
-    8, 10, 11,
-    // BOTTOM FACE
-    12, 13, 14,
-    12, 14, 15,
-    // RIGHT FACE
-    19, 16, 17,
-    19, 17, 18,
-    // LEFT FACE
-    20, 23, 22,
-    20, 22, 21
-};
-
 // Light Data
 //glm::vec3 lightPos = glm::vec3(-3.0f, 3.0f, 2.0f);
 
@@ -214,9 +159,6 @@ int main() {
 
     ModelLoader modelLoader(shaderProgram);
 
-    std::vector<float> vertexList(std::begin(vertices), std::end(vertices));
-    std::vector<unsigned int> indexList(std::begin(indices), std::end(indices));
-
     const int numCubes = 100;
     // Creating each cube with a random color assinged
     for(int i = 0; i < numCubes; ++i) {
@@ -239,7 +181,7 @@ int main() {
         );
 
         components.AddComponent<Transform>(cube, x, y, z, 0.0f, static_cast<float>(i * 10), 0.0f, 0.3f, 0.3f, 0.3f);
-        components.AddComponent<Mesh>(cube, vertexList, indexList, randomColor);
+        components.AddComponent<Mesh>(cube, nullptr, nullptr, randomColor);
 	modelLoader.LoadModel("assets/models/fish/model.obj", components.GetComponent<Mesh>(cube));
         modelLoader.SetupMesh(components.GetComponent<Mesh>(cube));
     }
@@ -305,7 +247,7 @@ int main() {
                 Entity newCube = manager.CreateEntity();
 
                 components.AddComponent<Transform>(newCube, 0.0, 0.0, 0.0, 0.0, 45.0, 0.0, 1.0, 1.0, 1.0);
-                components.AddComponent<Mesh>(newCube, vertexList, indexList, glm::vec3(1, 0, 0));
+                components.AddComponent<Mesh>(newCube, nullptr, nullptr, glm::vec3(1, 0, 0));
                 modelLoader.SetupMesh(components.GetComponent<Mesh>(newCube));
             }
             ImGui::EndMenu();
