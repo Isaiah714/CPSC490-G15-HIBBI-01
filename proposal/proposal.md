@@ -197,19 +197,29 @@ The camera portion of the build combines the `Camera`, `OrbitCamera`, `ActiveCam
 ![Architecture Diagram](../docs/design/diagrams/architecture.png)
 
 *Figure 1 - High Level architecture of proposed game engine framework. The diagram illustrates two primary project components, the game engine and game demo, as well as the scene editor component. As well as their internal subsystems and relationships between the editor, engine runtime, and game demo*
-\
-\
-\
-\
-\
+
+The architecture is organized around the Game Engine, which provides the shared functionality required by the other components. The Game Demo uses the engine's runtime services to execute gameplay, while the Scene Editor provides tools for creating and configuring content that can be loaded by the runtime.
+
+The engine is divided into several major subsystems, each responsible for a specific area of functionality. These subsystems are designed to work together while maintaining separation between game-specific logic, core engine functionality, and development tools.
+
 ![System Context Diagram](../docs/design/Diagrams/system-context-diagram.png)
 
 *Figure 2 - System context of the proposed game engine framework. The diagrame illustrates the primary users as well as their interaction with both the game engine and the game demo*
-\
-\
-\
-\
-\
+
+The system context diagram illustrates how the ECS Game Engine interacts with the external systems, resources, and devices. Due to being the primary system that manages resources and interaction between the game and the hardware, it is at the center of the diagram. The diagram shows what inputs the game engine receives and what it outputs into.
+
+The Low-End OS + Hardware represents the constrained hardware that is the target of this project. The game engine needs to account for the OS and hardware limitations when managing resources and executing game systems.
+
+Assets + Files represent the resources that are obtained externally that the engine loads and uses during operation. These resources are required by the game. Having efficient asset loading is required in order to avoid unnecessary memory consumption.
+
+The ECS Game Demo represents the game that will be developed using this project’s ECS Game Engine. It communicates with the game engine through API calls and events. The game relies on the game engine to manage necessary functionality and provide interfaces to execute its gameplay logic.
+
+Player Input represents the external inputs from the player when playing the game. These inputs can come from supported input devices such as a keyboard and mouse. The game interprets these inputs when received as gameplay actions. Through API’s, these inputs can interact with the game engine in order to execute game logic.
+
+Display + GPU represents the graphics hardware that produces the visuals of the game. 
+
+Audio Device represents the hardware that produces the sound for the game. ECS communicates with the audio device hardware through its subsystems.
+
 ![Loop Cycle Diagram](../docs/design/Diagrams/loop_cycle.png)
 
 *Figure 3 - Loop cycle diagram of the engine is going to run its rendering system frame rate and states. The diagram illustrates a step by step sequence of the process that is going to take place when the renderer is running.*
