@@ -190,6 +190,8 @@ The editor interaction is implemented through the ImGui menu-bar interface ([#84
 
 The camera portion of the build combines the `Camera`, `OrbitCamera`, `ActiveCamera`, and `Transform` components ([#92](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/92)). The active camera entity stores field of view and near/far plane values, while the orbit component stores the target, distance, yaw, pitch, and sensitivity settings. The orbit camera system polls mouse button, motion, and wheel events: left-drag rotates the camera, right-drag pans its target, and scrolling changes the distance. On every frame, the system updates the camera's world position and recalculates the view and perspective projection matrices according to the current viewport dimensions. The same active camera data is then passed to `ModelLoader::DrawMesh`, keeping camera behavior and mesh rendering connected through ECS components rather than global renderer state, allowing camera behavior and usage to be flexible as more types are implemented and active camera functionality allows the renderer to switch between multiple cameras and types if necessary.
 
+
+
 ### Diagrams
 
 ![Architecture Diagram](../docs/design/diagrams/architecture.png)
@@ -203,6 +205,26 @@ The camera portion of the build combines the `Camera`, `OrbitCamera`, `ActiveCam
 ![System Context Diagram](../docs/design/Diagrams/system-context-diagram.png)
 
 *Figure 2 - System context of the proposed game engine framework. The diagrame illustrates the primary users as well as their interaction with both the game engine and the game demo*
+\
+\
+\
+\
+\
+![Loop Cycle Diagram](../docs/design/Diagrams/loop_cycle.png)
+
+*Figure 3 - Loop cycle diagram of the engine is going to run its rendering system frame rate and states. The diagram illustrates a step by step sequence of the process that is going to take place when the renderer is running.*
+
+The first node that you see is time synchronization. What this is going to do is the engine will force the computer running the engine to render the frames at a fixed interval of time. Some computers that run this engine can make calculation too fast or too slow. This causes the engine to either run too fast or too slow. So adding fixed time interval will fix that issue so the engine can run consistently on most the computer it runs on. To get into specifics, the engine will grab a resolution clock from the operating system and perform a time interval calcuation to use as a small cooldown before updating the next frame.
+
+Input processing grabs the input from the user and uses that signal to update certain parts of the engine. For example, if the player clicks some buttons on the interface, looks around using the camera, or exits the application. The engine will grab the user input state from the operating system and send that signal to their respective parts of the engine. The signal is passed through one time, the engine doesn't read when an input was released, it only reads when an input is pressed.
+
+Fixed Simulation works similarly to time synchronization. This node make sure the objects that are being updated in the engine world are stable and consistent with various hardware. Basically, this part of the loop cycle will grab the time interval from the time synchronization calculation and multiply that value with the calculation being used to update various objects in the engine.
+
+Collision update is a simple node that bascially checks if there is objects touching or overlapping eachother. The engine will recognize this if the object is touching a bounding box. This bounding box will stop object from going through another object. If there is no bounding box, the object will keep moving.
+
+Frame rendering is where the engine will render all the objects. This is the final step where it basically puts all the previous steps together and runs all at the same time.
+
+
 
 ### Specs and Design Documents
 
@@ -492,18 +514,9 @@ the system actually get built next semester?"〉
 
 ## 7. AI Usage
 
-> Per the course AI policy (see the syllabus, Use of AI Tools), disclose the
-> AI tools used in preparing this proposal and the prototype: which tools,
-> for what tasks (e.g., code generation, test writing, debugging,
-> diagramming), and approximately what fraction of each artifact was
-> AI-assisted.
->
-> Reminder: the prose of this proposal must be your own writing. You remain
-> fully responsible for the correctness of all AI-assisted work, including
-> the prototype code.
+ChatGPT: Assisted with outlining and brainstorming for Sections 0 and 1 of the proposal, game engine and demo design specification documents, and loop cycle diagram prose. The initial drafts of the proposal's prose and documents were written by team members and subsequently revised.
 
-〈Your disclosure. Naming the tool is not disclosure — name what it drafted,
-what fraction of each artifact was AI-assisted, and how you verified it.〉
+Gemini: Assisted with debugging the linking of the SDL3 and Assimp libraries and with configuring the CI YAML file to detect CMake. The team thoroughly reviewed all generated output to understand the code and ensure it met the requirements. The output was then tested to verify that it functioned correctly.
 
 ## 8. References
 
