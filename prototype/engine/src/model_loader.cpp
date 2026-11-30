@@ -13,10 +13,10 @@
 #include <string>
 #include <vector>
 
-#include "engine/renderer/model_loader.hpp"
+#include "engine/include/renderer/model_loader.hpp"
 
-#include "engine/components/transform.hpp"
-#include "engine/components/mesh.hpp"
+#include "engine/include/components/transform.hpp"
+#include "engine/include/components/mesh.hpp"
 
 ModelLoader::ModelLoader(unsigned int shader) {
     shaderProgram = shader;
@@ -31,11 +31,9 @@ ModelLoader::~ModelLoader() {
  * @param Path of the string
  * @param Mesh component
  */
-void ModelLoader::LoadModel(const std::string& path, Mesh& mesh)
-{
-    Assimp::Importer importer;
-    if(modelDictionary.find(path) == modelDictionary.end())
-    {
+void ModelLoader::LoadModel(const std::string& path, Mesh& mesh) {
+    if(modelDictionary.find(path) == modelDictionary.end()) {
+            Assimp::Importer importer;
             const aiScene* scene = importer.ReadFile(
                 path,
                 aiProcess_Triangulate |
@@ -45,23 +43,20 @@ void ModelLoader::LoadModel(const std::string& path, Mesh& mesh)
             );
 
             if (!scene || !scene->mRootNode ||
-                (scene->mFlags & AI_SCENE_FLAGS_INCOMPLETE))
-            {
+                (scene->mFlags & AI_SCENE_FLAGS_INCOMPLETE)) {
                 std::cerr << "Failed to load model: "
                           << importer.GetErrorString() << '\n';
                 return;
             }
 
-            for (unsigned int i = 0; i < scene->mNumMeshes; ++i)
-            {
+            for (unsigned int i = 0; i < scene->mNumMeshes; ++i) {
                 aiMesh* importedMesh = scene->mMeshes[i];
 
                 unsigned int vertexOffset =
                     static_cast<unsigned int>(modelDictionary[path].vertices.size() / 8);
 
                 // Vertices
-                for (unsigned int j = 0; j < importedMesh->mNumVertices; ++j)
-                {
+                for (unsigned int j = 0; j < importedMesh->mNumVertices; ++j) {
                     // Position
                     modelDictionary[path].vertices.push_back(importedMesh->mVertices[j].x);
                     modelDictionary[path].vertices.push_back(importedMesh->mVertices[j].y);
@@ -88,22 +83,20 @@ void ModelLoader::LoadModel(const std::string& path, Mesh& mesh)
                 }
 
                 // Indices
-                for (unsigned int j = 0; j < importedMesh->mNumFaces; ++j)
-                {
+                for (unsigned int j = 0; j < importedMesh->mNumFaces; ++j) {
                     const aiFace& face = importedMesh->mFaces[j];
 
-                    for (unsigned int k = 0; k < face.mNumIndices; ++k)
-                    {
+                    for (unsigned int k = 0; k < face.mNumIndices; ++k) {
                         modelDictionary[path].indices.push_back(face.mIndices[k] + vertexOffset);
                     }
                 }
+            }
         }
 
-        mesh.vertices = &modelDictionary[path].vertices;
-        mesh.indices = &modelDictionary[path].indices;
+    mesh.vertices = &modelDictionary[path].vertices;
+    mesh.indices = &modelDictionary[path].indices;
 
-        SetupMesh(mesh);
-    }
+    SetupMesh(mesh);
 }
 
 /**
@@ -149,7 +142,6 @@ void ModelLoader::SetupMesh(Mesh& mesh) {
  * @param Mesh component for the actual apperance
  */
 void ModelLoader::DrawMesh(Transform& transform, Mesh& mesh, const Camera& camera) {
-
     glm::mat4 model = glm::mat4(1.0f);
     model = glm::translate(model, glm::vec3(transform.xPos, transform.yPos, transform.zPos));
     model = glm::rotate(model, glm::radians(transform.xRot), glm::vec3(0.0f, 1.0f, 0.0f));
@@ -171,6 +163,6 @@ void ModelLoader::DrawMesh(Transform& transform, Mesh& mesh, const Camera& camer
 }
 
 void ModelLoader::Cleanup() {
-
+        modelDictionary.clear();
 }
 
