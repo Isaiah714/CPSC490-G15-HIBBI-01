@@ -213,6 +213,181 @@ The camera portion of the build combines the `Camera`, `OrbitCamera`, `ActiveCam
 | docs/specs/game-engine.md | specification | game engine requirements | #49 |
 | docs/specs/game-demo.md | specification | game demo requirements | #49 |
 
+### System Context Design
+
+**System Context**
+
+The ECS Game Engine handles entity-component-system management, rendering, audio, input processing, and asset management.
+
+The ECS Game Demo uses the engine's APIs to implement gameplay and demonstrate engine functionality.
+
+**Components**
+
+The rendering system is responsible for processing rendering requests and submitting graphics commands. The rendering API allows the rendering system to communicate with the GPU. It is located in the engine source.
+
+The audio system handles sound playback and audio resource management. The audio API allows the audio system to communicate with the audio device. It is located in the engine source.
+
+The input System receives and processes player input events through input polling and event callbacks. It is located in the engine source.
+
+The asset manager loads and manages textures, models, shaders, and other resources. It is located in the engine source.
+
+The OS/Platform layer provides access to operating system services and hardware interfaces. It is located in the engine source.
+
+
+### Architecture Design
+
+The proposed project consists of two primary components: the Game Engine and the Game Demo, as well as an Editor application for the engine. These systems form a lightweight game engine framework to provide developers with the core foundation to develop games.
+
+The Game Engine serves as the foundation of the project, providing the runtime systems responsible for managing game state, processing entities, handling input, and rendering the game world. Its architecture is centered around an Entity Component System (ECS) model, which separates entity identity, component data, and system behavior.
+
+The Scene Editor provides development time functionality for creating and configuring game content. Allowing developers to import resources, create and modify objects, and arrange elements within a game world. Editor created scenes will be saved and can be loaded and interpreted by the Game Engine.
+
+The Game Demo serves as an example application built using the framework. It demonstrates the engine's functionality through a game demo containing player interaction, enemies, and a functional gameplay loop. It will also provide a practical method of validating the engine's core capabilities.
+
+**Components**
+
+The ECS core manages entities, components, and systems.
+
+The render system handles visual representation of the game world.
+
+The core Engine systems handles the  runtime, game loop, physics systems, and resource management.
+
+The platform services and APIs handles platform and API related functions like input handling, window management, and audio.
+
+The game demo demonstrates the game engine through playable application. It provides a way to test the functionality of the features and how they work together.
+
+The scene dditor provides development tools for creating and configuring game content and levels.
+
+ ### Game Engine Specification
+
+**In scope.**
+
+Developing a lightweight game engine designed for resource-constrained hardware. The engine will use an Entity-Component-System (ECS) architecture to manage and process game entities. It will provide a real-time rendering system using OpenGL and provide a basic visual editor for importing models, creating objects, and designing game worlds.
+
+The engine will prioritize performance, memory efficiency, and modularity over the extensive feature set offered by general-purpose commercial game engines.
+
+**Out of scope**
+
+Although these features can be important in commercial game engines, we decided to exclude these features from our architectural design to better scope management and project feasibility.  
+
+Advanced physics and collision simulation beyond the requirements of the game demo is not necessary. This would bring unnecessary bloat and development time to the game engine. 
+
+Multiplayer networking and online services will not be added for multiple reasons. It introduces synchronization and latency requirements that would be unrelated to the ECS performance investigation. It also brings with it managing server infrastructure and online services. 
+
+Advanced graphics features, such as ray tracing and global illumination, would increase rendering complexity and hardware requirements and demands without adding anything to the project’s objective. 
+
+A complete animation authoring system would be outside the scope of the demonstration. 
+
+A general-purpose scripting language would be unnecessary for a specialized game and would add substantial complexity and development time. Instead, the engine will use predefined game logic. 
+
+Mobile and console platforms will not be supported due to this game engine being focused on desktop platforms to keep the scope manageable.  Although this will reduce cross platform support, this will reduce the requirements needed and let us focus on the primary purpose of the project. 
+
+Full-featured asset marketplace or distribution services are unrelated to the engines’ primary purpose. This project will only support the asset importing functionality that is needed for the editor.
+
+**Functional requirements**
+
+FR-1. The engine needs an entity management mechanism.  When a new entity is requested, the engine shall create and return a unique entity identifier. Story #30
+
+FR-2. When a component is assigned to or removed from an entity, the engine shall update the entity's associated component data accordingly. Story #30 
+
+FR-3. When an ECS system executes, the engine shall process entities that possess the component types required by that system. Story #30
+
+FR-4. When the engine is built on a supported operating system, the build system shall produce an executable for that operating system. Story #31
+
+FR-5. When the engine initializes, the rendering system shall initialize an OpenGL rendering context using the selected supported version. Story #32
+
+FR-6. When an entity contains the required transform and rendering components, the rendering system shall use their data to display the entity in the game window. Story #32
+
+FR-7. When a user creates or imports objects in the visual editor, the editor shall allow those objects to be placed in and saved as part of a game world. Story #33
+
+**Non-functional requirements**
+
+NFR-1. The engine shall not require graphics API features newer than the minimum OpenGL version selected by the project. This will help ensure compatibility with older and constrained graphics hardware. 
+
+NFR-2. The ECS shall organize component data to support efficient iteration over entities with matching component types. This will support the project's data-oriented design and performance objectives.
+
+NFR-3. The engine shall minimize unnecessary dynamic memory allocations during regular gameplay updates. This reduces memory-management overhead on resource-constrained hardware.
+
+NFR-4 The engine shall provide runtime performance measurements, including frame time and frame rate, using a repeatable benchmark workload. This allows the team to evaluate ECS performance.
+
+**Acceptance criteria (epic level) **
+
+Entities can be created, assigned components, queried, and removed through the engine's interface.
+
+Automated tests demonstrate that ECS systems process eligible entities correctly and do not process removed entities.
+
+The engine runs the demo's required simulation and rendering stages in the agreed order.
+
+The engine builds and runs on the agreed reference configuration using the selected OpenGL version.
+
+### Game Demo Specification
+
+**In scope.**
+
+Developing a playable game demo using the custom game engine. The game will demonstrate the engine's ECS architecture, rendering capabilities, and ability to manage a large number of entities. 
+
+The game will feature a controllable player, multiple enemy types, interactive gameplay. 
+
+The game demo will also serve as a repeatable workload for evaluating engine performance, particularly when managing and processing large numbers of entities.
+
+**Out of scope**
+
+These features are not necessary to demonstrate the engine's functionality or evaluate its performance.
+
+Online multiplayer or networking between game instances is out of scope because it would require server infrastructure. It would also bring in the variables of network latency and connection in the performance testing. It would extend the development time by requiring extra testing and debugging for testing.
+
+Large campaigns, narrative system, and extensive level progression are out of scope since the project requires a functional gameplay experience instead of a complete game experience. Instead of spending time making extra levels and story, we can spend the time implementing gameplay mechanics necessary to demonstrate the engine.
+
+A comprehensive inventory, crafting, or quest system. Although collecting items may be included in the gameplay loop, a comprehensive inventory and crafting system is unnecessary to show the gameplay mechanic functions.
+
+A full game editor or user-generated content tools. Although the game demo will use the engines basic editor and development tools when necessary, it will not be a complete content creation platform for the player.
+
+Complex storylines, dialogue systems, or cinematic sequences. These features would drastically increase the developmental effort without significantly contribution to the ECS performance evaluation that is this projects goal.
+
+Full commercial-game features such as monetization, downloadable content, and achievement systems. This is an academic and research oriented project and not intended to be a commercially distributed game.
+
+**Functional requirements**
+
+FR-1. The game shall implement at least three distinct enemy types with distinguishable behaviors. Story #26
+
+FR-2. When the player successfully attacks an enemy, the game shall update the enemy's health or state, removing the enemy from active gameplay when its health reaches zero. Stories #26, #27
+
+FR-3. When the player collects an available item, the game shall register the collection and update the appropriate player or game state. Story #27
+
+FR-4. When the player provides movement input, the game shall update the player's position in the corresponding direction. Story #28
+
+FR-5. When the player selects a structure and provides a valid placement location, the game shall create the selected structure within the game world. Story #29
+
+FR-6. When the player attempts to place a structure in an invalid location, the game shall reject the placement. Story #29
+
+** Non-functional requirements**
+
+NFR-1. The game shall run using the custom game engine developed for the project without relying on a separate commercial game engine. This will demonstrate the functionality of the team's engine. 
+
+NFR-2. The game shall remain playable on the hardware specifications established as the project's low-end hardware target. This will demonstrate the engine's suitability for resource-constrained hardware. 
+
+NFR-3. The game shall provide a repeatable gameplay scenario that can be used to evaluate performance with increasing numbers of entities. This supports the project's ECS performance evaluation.
+
+**Acceptance criteria (epic level) **
+
+A player can launch the demo using the documented instructions and enter the playable state.
+
+The player can control the character using the documented input scheme.
+
+The game displays the player and the required gameplay entities through the custom engine.
+
+The core gameplay loop and the agreed win or loss condition can be demonstrated.
+
+The demo can run the agreed benchmark at multiple configured entity counts.
+
+Each benchmark run records entity count, simulation update time, and frame time.
+
+The demo runs on the agreed reference configuration without reproducible crashes during the acceptance test.
+
+The demo's tests and the required repository checks pass.
+
+
+
 ### Planned activities — the work items
 
 | Issue | Type | Activity | Parent | Owner | Sprint |
