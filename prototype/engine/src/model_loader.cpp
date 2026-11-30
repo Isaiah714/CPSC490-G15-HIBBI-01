@@ -13,10 +13,10 @@
 #include <string>
 #include <vector>
 
-#include "engine/include/renderer/model_loader.hpp"
+#include "engine/renderer/model_loader.hpp"
 
-#include "engine/include/components/transform.hpp"
-#include "engine/include/components/mesh.hpp"
+#include "engine/components/transform.hpp"
+#include "engine/components/mesh.hpp"
 
 ModelLoader::ModelLoader(unsigned int shader) {
     shaderProgram = shader;
@@ -28,7 +28,8 @@ ModelLoader::~ModelLoader() {
 
 /**
  * @brief Attaches mesh verticies data based on object
- * @param Path of the string, and Mesh component
+ * @param Path of the string
+ * @param Mesh component
  */
 void ModelLoader::LoadModel(const std::string& path, Mesh& mesh)
 {
@@ -98,8 +99,10 @@ void ModelLoader::LoadModel(const std::string& path, Mesh& mesh)
                 }
         }
 
-	mesh.vertices = &modelDictionary[path].vertices;
-	mesh.indices = &modelDictionary[path].indices;
+        mesh.vertices = &modelDictionary[path].vertices;
+        mesh.indices = &modelDictionary[path].indices;
+
+        SetupMesh(mesh);
     }
 }
 
@@ -170,3 +173,4 @@ void ModelLoader::DrawMesh(Transform& transform, Mesh& mesh, const Camera& camer
 void ModelLoader::Cleanup() {
 
 }
+

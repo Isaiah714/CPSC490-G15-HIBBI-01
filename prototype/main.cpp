@@ -106,8 +106,8 @@ int main() {
         );
 
         components.AddComponent<Transform>(cube, x, y, z, 0.0f, static_cast<float>(i * 10), 0.0f, 0.3f, 0.3f, 0.3f);
-        components.AddComponent<Mesh>(cube, cubeVertexList, cubeIndexList, randomColor);
-        modelLoader.SetupMesh(components.GetComponent<Mesh>(cube));
+        components.AddComponent<Mesh>(cube, nullptr, nullptr, randomColor);
+        modelLoader.LoadModel("assets/models/fish/model.obj", components.GetComponent<Mesh>(cube));
     }
     //=--------------------------------------=//
 

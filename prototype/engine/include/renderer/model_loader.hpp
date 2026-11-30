@@ -13,12 +13,12 @@ class ModelLoader {
     public:
         ModelLoader(unsigned int shader);
         ~ModelLoader();
-        void SetupMesh(Mesh& mesh);
         void DrawMesh(Transform& transform, Mesh& mesh, const Camera& camera);
         void LoadModel(const std::string& path);
     private:
 	unsigned int shaderProgram;
         void Cleanup();
+        void SetupMesh(Mesh& mesh);
 
         glm::vec3 lightPos = glm::vec3(-3.0f, 3.0f, 2.0f);
 
