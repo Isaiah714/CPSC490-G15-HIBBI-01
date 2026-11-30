@@ -82,16 +82,16 @@ Our game engine hopes to solve those problems. Our specialized game engine hopes
 
 ## 2. Goals and Objectives
 
-- **Goal 1: Game Demo** [epic:https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/25]
-  - Objective 1.1: Implement at least 3 enemies for players to interact with [story:https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/26]
-  - Objective 1.2: Create a fun gameplay loop by elimating enemies and/or collecting items [story:https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/27]
-  - Objective 1.3: Implement player movement and action inputs and level interaction [story:https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/28]
-  - Objective 1.4: Design world map and implement building system for players to build walls and other useful buildings [story:https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/29]
-- **Goal 2: Game Engine** [epic:https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/24]
-  - Objective 2.1: Implement ECS architecture for the engine. [story:https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/30]
-  - Objective 2.2: Demonstrate multiplatform compilation for at least Mac, Windows, and Linux. [story:https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/31]
-  - Objective 2.3: Create an adaptable real time render system. [story:https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/32]
-  - Objective 2.4: Implement visual editor to import models, create objects, and design the game world. [story:https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/33]
+- **Goal 1: Game Demo** [Epic: #25](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/25)
+  - Objective 1.1: Implement at least 3 enemies for players to interact with [Story: #26](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/26)
+  - Objective 1.2: Create a fun gameplay loop by elimating enemies and/or collecting items [Story: #27](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/27)
+  - Objective 1.3: Implement player movement and action inputs and level interaction [Story: #28](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/28)
+  - Objective 1.4: Design world map and implement building system for players to build walls and other useful buildings [Story: #29](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/29)
+- **Goal 2: Game Engine** [Epic: #24](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/24)
+  - Objective 2.1: Implement ECS architecture for the engine. [Story: #30](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/30)
+  - Objective 2.2: Demonstrate multiplatform compilation for at least Mac, Windows, and Linux. [Story: #31](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/31)
+  - Objective 2.3: Create an adaptable real time render system. [Story: #32](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/32)
+  - Objective 2.4: Implement visual editor to import models, create objects, and design the game world. [Story: #33](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/33)
 
 ## 3. Proposed Approaches
 
@@ -217,43 +217,61 @@ The camera portion of the build combines the `Camera`, `OrbitCamera`, `ActiveCam
 
 | Issue | Type | Activity | Parent | Owner | Sprint |
 |---|---|---|---|---|---|
-| #9  | task | Window and Renderer | [story:https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/32] | Isaiah | Sprint 2 |
-| #10  | task/documentation  | Draft Introduction Background  |   | Brandon  | Sprint 1  |
-| #11  | task/documentation  | Draft Problem & Difference  |   | Brian  | Sprint 1  |
-| #12  | task | Fill the cover fields  |   | Brain  | Sprint 1  |
-| #16  | task | Absract Documentation  |   | Homan  | Sprint 1  |
-| #24  | epic | Game Engine  | [story:https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/24]  | Isaiah  | Sprint 3  |
-| #25  | user-story | Game Demo  | [story:https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/25] | Isaiah  | Sprint 3  |
-| #26  | user-story | Implement enemies  | [story:https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/25]  | Isaiah  | Sprint 3  |
-| #27  | user-story  | Create gameplay loop  | [story:https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/25]  | Isaiah  | Sprint 3  |
-| #28  | user-story  | Implement player inputs and interaction>  | [story:https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/25]  | Isaiah  | Sprint 3  |
-| #29  | user-story  | Implement world building  | [story:https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/25]  | Isaiah  | Sprint 3  |
-| #30  | user-story  | Implement ECS architecture  | [story:https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/24]  | Isaiah  | Sprint 3  |
-| #31  | user-story  | Demonstrate muliplatform compilation  | [story:https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/24]  | Isaiah  | Sprint 3  |
-| #32  | user-story  | Create real time render system  | [story:https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/24]  | Isaiah  | Sprint 3  |
-| #33  | user-story  | Implement visual editor  | [story:https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/24]  | Isaiah  | Sprint 3  |
-| #34  | task/documentation  | Write Related Work  |   | Isaac  | Sprint 1  |
-| #35  | task/documentation  | Write Goals and Objectives  |   | Isaiah  | Sprint 1  |
-| #36  | task/documentation  | Write Problem Statements  |   | Brian  | Sprint 1  |
-| #40  | task/documentation  | Revise Section 0 and 1  |   | Isaac  | Sprint 1  |
-| #44  | documentation  | Fixing section 2 and 4  |   | Isaiah  | Sprint 2  |
-| #46  | task  | Setting Up CMake environment  | [story:https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/46]  | Homan  | Sprint 2  |
-| #47  | documentation  | System Context Diagram  |   | Isaac  | Sprint 2  |
-| #48  | documentation  | Architecture Diagram  |   | Brandon  | Sprint 2  |
-| #49  | documentation  | Specification Requiremnts  |   | Isaiah  | Sprint 2  |
-| #50  | documentation  | Revise Sprint 1  |   | Isaac  | Sprint 2 |
-| #54  | documentation  | Fixing spacing Proposal.md  |   | Isaiah  | Sprint 3  |
-| #57  | task  | Updating environment  |   | Homan  | Sprint 3  |
-| #58  | task  | Add choices in environment list  |   | Isaiah  | Sprint 3  |
-| #61  | documentation  | Updating Proposal with issues  |   | Isaiah  | Sprint 3  |
-| #63  | task  | Implement Basic ECS system  | [story:https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/30]  | Homan  | Sprint 3  |
-| #64  | task  | Environment Folder Organization  |   | Brandon  | Sprint 3  |
-| #66  | task  | Link SDL3 and Assimp into machine code  | [story:https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/31]  | Homan  | Sprint 3  |
-| #67  | task  | Import ImGui and basic UI  | [story:https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/33]  | Isaac  | Sprint 3  |
-| #70  | bug/enhancement  | Add files for implementation  |   | Homan  | Sprint 3  |
-| #74  | task  | Section 4 Fixes  |   | Isaiah  | Sprint 3  |
-| #80  | documention  | Added system-context-diagram to section 4  |   | Isaac  | Sprint 4  |
-
+| [#9](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/9)  | task | Window and Renderer | [#32](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/32) | Isaiah | Sprint 2 |
+| [#10](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/10)  | task/documentation  | Draft Introduction Background  |   | Brandon  | Sprint 1  |
+| [#11](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/11)  | task/documentation  | Draft Problem & Difference  |   | Brian  | Sprint 1  |
+| [#12](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/12)  | task | Fill the cover fields  |   | Brain  | Sprint 1  |
+| [#16](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/16)  | task | Absract Documentation  |   | Homan  | Sprint 1  |
+| [#24](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/24)  | epic | Game Engine |  | Isaiah  | Sprint 3  |
+| [#25](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/25)  | epic | Game Demo |  | Isaiah  | Sprint 3  |
+| [#26](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/26)  | user-story | Implement enemies  | [#25](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/25)  | Isaiah  | Sprint 3  |
+| [#27](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/27)  | user-story  | Create gameplay loop  | [#25](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/25)  | Isaiah  | Sprint 3  |
+| [#28](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/28)  | user-story  | Implement player inputs and interaction>  | [#25](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/25)  | Isaiah  | Sprint 3  |
+| [#29](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/29)  | user-story  | Implement world building  | [#25](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/25)  | Isaiah  | Sprint 3  |
+| [#30](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/30)  | user-story  | Implement ECS architecture  | [#24](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/24)  | Isaiah  | Sprint 3  |
+| [#31](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/31)  | user-story  | Demonstrate muliplatform compilation  | [#24](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/24)  | Isaiah  | Sprint 3  |
+| [#32](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/32)  | user-story  | Create real time render system  | [#24](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/24)  | Isaiah  | Sprint 3  |
+| [#33](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/33)  | user-story  | Implement visual editor  | [#24](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/24)  | Isaiah  | Sprint 3  |
+| [#34](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/34)  | task/documentation  | Write Related Work  |   | Isaac  | Sprint 1  |
+| [#35](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/35)  | task/documentation  | Write Goals and Objectives  |   | Isaiah  | Sprint 1  |
+| [#36](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/36)  | task/documentation  | Write Problem Statements  |   | Brian  | Sprint 1  |
+| [#40](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/40)  | task/documentation  | Revise Section 0 and 1  |   | Isaac  | Sprint 1  |
+| [#44](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/44)  | documentation  | Fixing section 2 and 4  |   | Isaiah  | Sprint 2  |
+| [#46](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/46)  | task  | Setting Up CMake environment  | [#32](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/32)  | Homan  | Sprint 2  |
+| [#47](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/47)  | documentation  | System Context Diagram  |   | Isaac  | Sprint 2  |
+| [#48](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/48)  | documentation  | Architecture Diagram  |   | Brandon  | Sprint 2  |
+| [#49](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/49)  | documentation  | Specification Requiremnts  |   | Isaiah  | Sprint 2  |
+| [#50](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/50)  | documentation  | Revise Sprint 1  |   | Isaac  | Sprint 2 |
+| [#54](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/54)  | documentation  | Fixing spacing Proposal.md  |   | Isaiah  | Sprint 3  |
+| [#57](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/57)  | task  | Updating environment  |   | Homan  | Sprint 3  |
+| [#58](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/58)  | task  | Add choices in environment list  |   | Isaiah  | Sprint 3  |
+| [#61](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/61)  | documentation  | Updating Proposal with issues  |   | Isaiah  | Sprint 3  |
+| [#63](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/63)  | task  | Implement Basic ECS system  | [#30](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/30)  | Homan  | Sprint 3  |
+| [#64](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/64)  | task  | Environment Folder Organization  |   | Brandon  | Sprint 3  |
+| [#66](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/66)  | task  | Link SDL3 and Assimp into machine code  | [#31](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/31)  | Homan  | Sprint 3  |
+| [#67](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/67)  | task  | Import ImGui and basic UI  | [#33](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/33)  | Isaac  | Sprint 3  |
+| [#70](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/70)  | bug/enhancement  | Add files for implementation  |   | Homan  | Sprint 3  |
+| [#74](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/74)  | task  | Section 4 Fixes  |   | Isaiah  | Sprint 3  |
+| [#76](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/76)  | enhancement  | Adding C++ Prototype detection for CI  |  | Isaiah  | Sprint 3  |
+| [#78](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/78)  | documentation  | Update main branch with develop branch |  | Brian  | Sprint 4  |
+| [#80](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/80)  | documention  | Added system-context-diagram to section 4  |   | Isaac  | Sprint 4  |
+| [#82](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/82)  | task  | Create basic mesh component functionality | [#33](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/33)  | Homan  | Sprint 4  |
+| [#86](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/86)  | documention  | Prose in §1.2 proposal | | Brandon  | Sprint 4  |
+| [#87](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/87)  | documention  | Prose in §4 Specs and §4 Design | | Brandon  | Sprint 4  |
+| [#88](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/88)  | documention  | Prose in §4 Environment   |  | Brandon  | Sprint 4  |
+| [#89](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/89)  | documention  | Prose in §4 Diagrams   |  | Brandon  | Sprint 4  |
+| [#90](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/90)  | documention  | §4 Implementation Section |   | Isaac  | Sprint 4  |
+| [#91](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/91)  | documention  | §5 Outcomes and §6 Timeline  |  | Brandon  | Sprint 4  |
+| [#92](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/92)  | task  | Camera component and Controls  | [#32](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/32)  | Isaac  | Sprint 4  |
+| [#93](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/93)  | task  | Scene lighting functionality  | [#32](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/32)  | Isaac  | Sprint 4  |
+| [#94](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/94)  | documentation  | Updating READ.md for Windows Environment setup  | | Isaiah  | Sprint 4  |
+| [#96](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/96)  | enhancement  | Reorganizing the Codebase and Folder Hierarchy   | | Isaiah  | Sprint 4  |
+| [#97](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/97)  | task  | Texture Parser   | [#32](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/32)  | Isaiah  | Sprint 4  |
+| [#100](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/100)  | documention  | Add Detail to §4 Introduction  |  | Brian  | Sprint 4  |
+| [#101](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/101)  | task  | Implement Loop Cycle System  | [#32](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/32) | Isaiah  | Sprint 4  |
+| [#105](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/105)  | documention  | Update to-word and link formatting  |  | Isaac  | Sprint 4  |
+| [#107](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/107)  | documention  | Add §4 Loop Cycle Diagram and Prose  |  | Isaiah  | Sprint 4  |
+| [#108](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/108)  | documentation | Add §7 AI Usage |  | Isaac  | Sprint 4  |
 
 ## 5. Project Outcomes
 
@@ -307,7 +325,7 @@ what fraction of each artifact was AI-assisted, and how you verified it.〉
 
 ## 8. References
 
-[1] https://www.gamesindustry.biz/what-is-the-best-game-engine-is-unity-the-right-game-engine-for-you. Oct 11, 2026
-[2] https://monogame.net/. Oct 11, 2026
-[3] https://www.flecs.dev/flecs/. Oct 11, 2026
-[4] https://github.com/skypjack/entt. Oct 11, 2026
+[1] https://www.gamesindustry.biz/what-is-the-best-game-engine-is-unity-the-right-game-engine-for-you. Oct 11, 2026\
+[2] https://monogame.net/. Oct 11, 2026\
+[3] https://www.flecs.dev/flecs/. Oct 11, 2026\
+[4] https://github.com/skypjack/entt. Oct 11, 2026\s
