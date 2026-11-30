@@ -17,23 +17,34 @@ The remainder of this document describes the background and motivation for the p
 
 ## 1. Introduction
 
-The video game industry is the largest and most profitable entertainment industry in the world and at the very heart of it is the game engine. The large video game studios either create their own custom game engines for their own specific needs, or they use commercial game engines. There are also indie developers, of which the vast majority use these commercial game engines. Most indie developers use low-end/constrained hardware. These commercial game engines are designed to handle a wide range of needs but also come with an overhead of features that require high specs. Traditional game engines use the Object-Oriented Programming (OOP) approach which has its strengths and weaknesses. We will be making a game engine that can be run on constrained hardware and will use the Entity-Component-System (ECS). We will make a game using this game engine that will showcase its use but also test and measure the performance with a lot of the same entities. We all have a love of video games and a passion for making video games. This passion has at times required the ability to purchase higher-end hardware that would otherwise not be required for other fields of computer science. Due to this, we know many others are out there, and many might not have the means to acquire the hardware to use these commercial game engines but still want to follow their passion.
+The video game industry is the largest and most profitable entertainment industry in the world and at the very heart of it is the game engine. The large video game studios either create their own custom game engines for their own specific needs, or they use commercial game engines. There are also indie developers, of which the vast majority use these commercial game engines. Most indie developers use low-end/constrained hardware. These commercial game engines are designed to handle a wide range of needs but also come with an overhead of features that require high specs. Traditional game engines use the Object-Oriented Programming (OOP) approach which has its strengths and weaknesses. We will be making a game engine that can be run on constrained hardware and will use the Entity-Component-System (ECS). We will make a game using this game engine that will showcase its use but also test and measure the performance with a lot of the same entities. We all have a love of video games and a passion for making video games. This passion has at times required the ability to purchase higher-end hardware that would otherwise not be required for other fields of computer science. Due to this, we know many others are out there, and many might not have the means to acquire the hardware to use these commercial game engines but still want to follow their passion. The game industry historically has always pushed developers to work with the latest and most sophisticated hardware and software tools. This means that modern commercial engines can demand high amounts of computing resources in order to access their substantial capabilities. This is a barrier for students, hobbyists, and independent developers with limited budgets. Lightweight game engines and development tools can help them bypast this barrier.
+
+A game engine is a software framework for developing and executing interactive applications. The game engine manages common tasks. They provide reusable functionality so that way developers don’t have to implement every single low-level operation independently. Common responsibilities of game engines include, but aren’t limited by, rendering, audio, physics, input management, asset management, scripting, scene management, memory management, and platform abstraction. Although these are common responsibilities, not every game engine needs to do all these responsibilities in and can do less or can add to this list. There are game engines that are specifically for 2D games and have no need for 3D rendering or sophisticated physic systems. Game engines only initialize subsystems when are needed due to that costs are introduced when unnecessary capabilities are added.
 
 The importance of game engines is far more than just creating games; it sits between the hardware and the logic and manages resources. The game engine implements custom memory allocation instead of standard OS allocations so that data can be grabbed faster. It provides a unified API so that code doesn’t need to be rewritten for every specific device. It manages assets such as textures, 3D models, audio files and more. It also talks to graphics APIs to translate 3D coordinates into 2D pixels on the screen.
 
-Due to the vast number of features commercial game engines have and tasks they are built to do and the traditional engine architecture of OOD, it introduces bloat of features and hardware requirements that most users don’t need. These requirements include modern high-end CPUs, large amounts of ram capacity and memory bandwidth, dedicated GPUs, and large hard drive space.
+Although performance is important for any application, it is particularly important in game development. Games frequently operate under a real time update cycle. There exists the game loop which is the repeated process that updates the games state and has the resulted frame rendered. A simplified and typical game loop would start with the process input such as reading a keyboard or controller input. Then updating the game states such as entities, movement, or health. Next would be the frame is rendered so it is prepared and displayed in the current game world. This game loop is continuously repeated for every entity in the game while the game is running. If there are thousands of entities, the game engine needs to process all those entities every frame which can be a significant load. This game loop needs to be completed in an amount of time to maintain consistent frame rates or suffer frame drops that are extremely noticeable to players. An example would be that in order to keep 60 frames per second, which is the go to benchmark for gamers and game developers, the time available per frame is 16.67 milliseconds. 
 
-Entity-Component System architecture uses the Data-Oriented Design (DOD) instead of the OOD which is traditionally used in game engines. This architecture pattern for video games structures code DOD. While the traditional OOP approach has every entity in the world as an object, DOD separates data from logic. DOD just uses IDs and pure data structs. Same type components are stored contiguously and the system logic loops through the arrays sequentially. This helps with lowering hardware requirements.
+Due to the vast number of features commercial game engines have and tasks they are built to do and the traditional engine architecture of OOD, it introduces bloat of features and hardware requirements that most users don’t need. These requirements include modern high-end CPUs, large amounts of ram capacity and memory bandwidth, dedicated GPUs, and large hard drive space. In object-oriented design, a game object contains properties and behaviors such as position, velocity, health, collision behavior that are grouped inside an object or class. This approach does provide advantages such as encapsulation, inheritance, polymorphism. Along with these advantages, it does bring along challenges as the number and complexity of game objects increase. One challenge would be that code can be harder to maintain when one object directly depends on other objects so if a developer modifies one part of the game, then they are required to make changes elsewhere. Another would be inheritance hierarchies can become increasingly complicated. Lastly would be data locality and the reduction of CPU cache efficiency. Object oriented commonly either stores objects separately or organizes them through pointers. If a system needs to process something across thousands of objects, it needs to jump between different memory locations in order to access those properties.
 
-As game simulations become more complex, the performance of the architecture used to represent and update the game objects within those simulations becomes an important design choice in developing a game. This is especially relevant as the number of entities simulated increases. A single entity may only perform trivial calculations, like updating position, state, AI, or health, when scaled up into the hundreds or thousands, that becomes tons of data the CPU needs to read from and write to every frame.
+In order to reduce the time required to access data that is frequently needed, processors use several levels of cache memory. The hierarchy starts with the smallest and fastest level and with each level the amount increases while the speed decreases. In general, the hierarchy is L1 cache, L2 cache, L3 cache, and RAM. The CPU checks to see if the data it’s requesting is in the first hierarchy and if not then it checks the next level and so on. Spatial locality is the tendency for programs to access memory locations near recently accessed locations. There are different ways of organizing entities. There is the Array of Structures (AoS) where each entity contains all of its own data. There is also Structure of Arrays (SoA) where the same type of data is grouped together. If the system only needs to update a single data type like position, in AoS the engine would need to load data types of entities that are needed while SoA can just go to the position array and iterate through the array. This reduces unnecessary memory traffic and improves cache utilization. Constrained hardware may have limited memory bandwidth or smaller caches and would be impacted more by inefficient memory access patterns.
+
+Entity-Component System architecture uses the Data-Oriented Design (DOD) instead of the OOD which is traditionally used in game engines. This architecture pattern for video games structures code DOD. While the traditional OOP approach has every entity in the world as an object, DOD separates data from logic. DOD just uses IDs and pure data structs. Same type components are stored contiguously and the system logic loops through the arrays sequentially. This helps with lowering hardware requirements. In a game world, entities represent individual objects. In ECS, they are represented by an identifier so the game engine can associate different components with it instead of large objects containing all of its own properties as seen in OOP. Components are data associated with entities. In ECS the game engine combines components to represent entities. This allows different types of entities to share components without needing to belong to the same inheritance hierarchy. Systems are what contains the logic that process component combinations in entities separating the logic from the data that it operates on. Examples would be the movement system which is for entities with a position and velocity component or the collision system which is for an entity with collision and position components. ECS architecture can process groups of entities based on their data requirements and can improve composability and reduce dependencies compared to inheritance heavy implementations such as OOP.
+
+As game simulations become more complex, the performance of the architecture used to represent and update the game objects within those simulations becomes an important design choice in developing a game. This is especially relevant as the number of entities simulated increases. A single entity may only perform trivial calculations, like updating position, state, AI, or health, when scaled up into the hundreds or thousands, that becomes tons of data the CPU needs to read from and write to every frame. Different game types have different amounts of workloads placed on them . Puzzle games and platformers would have less of a work load compared to strategy or rougelite games due to the amount of entities that need to be updated repeatedly and tracked. As the number of entities in the game are increased, the workload and performance impact grows. 
 
 These performance considerations are specifically relevant on resource constrained hardware, where limited processing and memory resources can make inefficient data access and computations more apparent. Although modern hardware can compensate for inefficient implementations through pure processing power, not all systems have this level of computational headroom. Understanding how software architecture affects performance under these constraints is important to understand game development and the broader study of data oriented design.
 
+Constrained hardware can be old hardware but doesn’t necessarily have to be. Constrained hardware are computing systems which have limited resources compared to conventional desktop systems. Examples would be the CPU having fewer processing cores or less processing capacity, having less RAM capacity, lack of dedicated GPU so relying on an integrated GPU, limited storage capacity or slower storage devices, and thermal limitations. A handheld gaming device, portable gaming PC’s, or single board computer can be modern and still be constrained hardware. Game developers need to make sure their game runs within their target devices available resources.
+
 The project aims to analyze the performance of an Entity Component System (ECS) architecture when used for an entity dense game running on constrained hardware. Rather than a general purpose game engine, the project will implement a small specialized engine designed to support a single game project, which will act as a controlled environment where a large number of entities could be simulated and the performance can be measured and compared.
 
-The benefits associated with ECS and Data Oriented Design are dependent on the specific workload and implementation of ECS. An architecture that performs well for one type of application or on one type of hardware may provide less benefit under different conditions. The project attempts to measure and evaluate the performance of ECS under an entity heavy game workload, in order to provide insight into when ECS architecture is beneficial and when its advantages may not be significant.
+The benefits associated with ECS and Data Oriented Design are dependent on the specific workload and implementation of ECS. An architecture that performs well for one type of application or on one type of hardware may provide less benefit under different conditions. The project attempts to measure and evaluate the performance of ECS under an entity heavy game workload, in order to provide insight into when ECS architecture is beneficial and when its advantages may not be significant. Performance measuring measures a metric to test the workloads. Different metrics tests different aspects such as FPS for overall rendering performance, CPU utilization for the CPU workload, Cache misses to see memory access efficiency, as well as many other metrics.
+
+General purpose game engines have the advantage and benefit of flexibility due to trying to support every possible use case, but it also has the drawback of adding complexity to itself. There is also software abstraction where a developer writes software without having to know every hardware detail. General purpose game engines try and support many different rendering backends and have a higher amount of abstraction to increase portability. Specialized engines focus on a smaller set of requirements that are directly needed for its targeted task or use as well as avoid unnecessary amounts of abstraction but at the cost of flexibility and portability.
 
 Our project approach differs from general purpose and commercial game engines because it aims to prioritize controlled performance over functionality breadth. While those commercial engines need to implement all functions necessary to support many types of games, platforms, and even other non-game r, our engine will implement only the systems needed to support our game and workload. This allows us to focus on the ECS architecture itself, in order to maintain and measure performance levels necessary for resource constrained hardware conditions. The final product will consist of a functional game which functions as a demonstration and repeatable workload to benchmark and analyze the performance of ECS architecture.
+
 
 ### 1.1 Related Work
 
@@ -55,18 +66,32 @@ ECS frameworks can be a more direct comparison to our project. Libraries like Fl
 | P1 Giving the developers an idea of the core features in the proposed game development framework can be challenging, particularly when showcasing its rendering capabilities, interactive gameplay, and world creation features. A functional demo is needed to validate the framework's usability, demonstrate its performance, and illustrate what developers can achieve in our proposed engine. | Game Demo ([#25](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/25)) |
 | P2 Developers looking for lightweight adaptable game development frameworks face trade-offs with lower level tools that may require substantial custom implementation and comprehensive game engines that provide more functionality than necessary for a project. This creates a need for a framework that supports efficient game development, cross platform compatibility, flexible rendering, and accessible world creation | Game Engine ([#24](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/24)) |
 
+**P1 – Game Demo**
+
+Describing what the features are and the functionality of them in a game engine doesn’t demonstrate that they can work together and how they do so. As systems and features are added and that number increases, complexity is added that cannot always be identified by looking at individual features. Also, doing technical demonstrations may prove that certain features work but doesn’t demonstrate that they can be used to complete a complete game. In addition, showing the features of a game engine does not demonstrate the ECS architecture at work or the performance under realistic conditions.
+
+A game demo solves these problems. A functioning game provides a way to demonstrate how different features and components integrate and interact with each other. It shows that the game engine can be used for its intended purpose and provides enough functionally to support a development workflow. It also shows the ECS in action and provides a more realistic workload since a game requires more than just displaying objects since entities must be able to interact with each other. This requires multiple systems to process and modify entity data. This realistic workload that is shown in the game also provides one for measuring performance.
+
+**P2 – Game Engine**
+
+General purpose game engines can introduce complexity and resource limitations due to being designed to support a wide range of games and development workflow. There are developers that may not need all the features that come along with the complexity and resource limitations. These developers might have hardware limitations such as CPU, RAM, Memory bandwidth and cache, GPU, and storage. The CPU handles the game logic, updates the entities, and processes the inputs its workload increases as the number of entities increases which lower powered CPUs will struggle with. Limited RAM can restrict the complexity and size of games that can be developed. GPU limitations, such as integrated graphics that share system memory with the CPU, can restrict the type of rendering workloads and complexity rendering techniques that those hardware can use. Traditional object oriented design approaches seen in commercial game engines have drawbacks such as inefficient memory access patterns when processing large amounts of entities that impact constrained hardware.
+
+Our game engine hopes to solve those problems. Our specialized game engine hopes to provide the features that are suited for the specific task. It also will use the ECS architecture  and Data Oriented Design to improve data locality and unnecessary memory access to help with constrained hardware.
+
+
+
 ## 2. Goals and Objectives
 
-- **Goal 1: Game Demo** [epic:https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/25]
-  - Objective 1.1: Implement at least 3 enemies for players to interact with [story:https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/26]
-  - Objective 1.2: Create a fun gameplay loop by elimating enemies and/or collecting items [story:https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/27]
-  - Objective 1.3: Implement player movement and action inputs and level interaction [story:https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/28]
-  - Objective 1.4: Design world map and implement building system for players to build walls and other useful buildings [story:https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/29]
-- **Goal 2: Game Engine** [epic:https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/24]
-  - Objective 2.1: Implement ECS architecture for the engine. [story:https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/30]
-  - Objective 2.2: Demonstrate multiplatform compilation for at least Mac, Windows, and Linux. [story:https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/31]
-  - Objective 2.3: Create an adaptable real time render system. [story:https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/32]
-  - Objective 2.4: Implement visual editor to import models, create objects, and design the game world. [story:https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/33]
+- **Goal 1: Game Demo** [Epic: #25](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/25)
+  - Objective 1.1: Implement at least 3 enemies for players to interact with [Story: #26](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/26)
+  - Objective 1.2: Create a fun gameplay loop by elimating enemies and/or collecting items [Story: #27](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/27)
+  - Objective 1.3: Implement player movement and action inputs and level interaction [Story: #28](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/28)
+  - Objective 1.4: Design world map and implement building system for players to build walls and other useful buildings [Story: #29](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/29)
+- **Goal 2: Game Engine** [Epic: #24](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/24)
+  - Objective 2.1: Implement ECS architecture for the engine. [Story: #30](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/30)
+  - Objective 2.2: Demonstrate multiplatform compilation for at least Mac, Windows, and Linux. [Story: #31](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/31)
+  - Objective 2.3: Create an adaptable real time render system. [Story: #32](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/32)
+  - Objective 2.4: Implement visual editor to import models, create objects, and design the game world. [Story: #33](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/33)
 
 ## 3. Proposed Approaches
 
@@ -98,18 +123,74 @@ lot of bloat and does not meet our core goal.
 
 ### Environment & Resources
 
-Framework: OpenGL 3.3 - The oldest version that supports modern features where we can implement the rendering pipline less tedious
+Framework: OpenGL 3.3
+
+OpenGL is a cross-platform graphics API used to communicate with computers graphics hardware. Rendering systems in a game engine are responsible for taking information about a game world and converting it into an image that is displayed on a screen. This information can be entities position, textures, lighting, geometry, and camera information. OpenGL provides the functionality needed to perform the rendering system process. It also provides an interface for communicating with the GPU and performing operations.
+
+We chose OpenGL 3.3 specifically because it is the oldest version that supports modern features where we can implement the rendering pipeline less tedious by supporting programmable graphics pipeline through shaders. Older graphic APIs have rendering operations handled through predefined functionality. This is not the case with more modern OpenGL versions which use shaders that control how vertices are transformed and how pixels are shaded and developers just write the shaders. It also features instanced rendering which reduces overhead associated with individual draw calls by allowing multiple geometry instances to be drawn using shared geometry data. This is very relevant in entity dense games since it helps optimize them.
+
+There are two main alternatives that we decided not to go with. They are DirectX12 and Vulkan. DirectX12 offers a low-level graphics API and allows control over GPU operations. We decided against it because it is a more demanding implementation and resource management model and because it is primarily associated with Windows. Vulkan offers a modern low level graphics API with GPU resource management. It also introduces far more implementation complexity than we felt was needed for this project, so we decided against that one as well. We felt that OpenGL 3.3 offers a balance between control over the rendering pipeline and implementation complexity. Due to having less complexity, we can dedicate more development time to the ECS architecture. In addition, unlike DirectX 12, it is also cross platform which supports different operating systems. 
 
 Language: C++26 - Have all latest features available and use them when helpful
 
+We chose C++ since it allows us to control how data is stored and allocated, which is important for ECS and Data Oriented Design. C++ allows us to reduce allocation overhead and improve memory locality. Due to it being compiled into native machine code and providing opportunities for optimization at compile time, it will allow us to avoid unnecessary runtime overhead. This will be helpful for constrained hardware with limited CPU and memory budgets. C++ also allows us to implement the Data Oriented Design. We decided on the C++ 26 version it will allow us to take advantage of newer language features where compiler support permits.
+
+Alternative languages were C and C#. C provides very low level control along with minimal runtime overhead but it also requires more manual management. C# has a strong development environment and ecosystem but has the disadvantage of runtime and garbage collection.
+
 Build Tool: CMake - versions 3.3-4.0, is going to be used to build the project
 
-Libraries...                      
-GLM (OpenGL Mathematics) - to have to ability to call mathematic operations without having manually do calculations        
-Glad - provides pointers to the OpenGL framwork        
-SDL3 (Simple DirecMedia Layer) - Handle player input, window events, and audio      
-Assimp (Open Asset Import Library) - To be able to load in assets    
-stb_image - Provides a more practical way to render textures onto meshes
+CMake is a cross-platform build-system generation tool that is used to configure software projects and generate build files. It allows us to generate build files for different development environments and build systems. This means we can just define the project structure and build requirements in a file instead of specifying manually how every source file should be compiled and linked. This is useful since game engines contain multiple independent parts and it will become increasingly difficult to manually compile and link each source file.
+
+We chose CMake over alternatives such as Visual Studio project files, Bazel, and Meson. We decided against Visual studio because it’s less convenient for cross-platform development. Bazel seemed overly complex for this project. We decided against Meson because CMake seemed to have a better C++ ecosystem and higher lever configuration system than Meson. 
+
+Libraries...
+GLM (OpenGL Mathematics)
+
+GLM is a mathematics library that is designed to work with OpenGL and graphics applications. Computer graphics has many mathematical types and operations commonly used that are essential for a game engine. Nearly every subsystem in a game engine needs to perform mathematical calculations. GLM provides these mathematical types and operations such as vectors, transformations, matrices, quaternions, interpolation, and projection. This gives us the ability to call mathematic operations without having to manually do calculations. This will reduce the possibility of introducing mathematical errors.
+
+There are a few other alternatives. DirectXMath does have a similar functionality, but it’s mostly designed for Microsoft’s graphics ecosystem. Eigen is very powerful but seemed to have far more functionality than our focused project requires. We also had the option of implementing our own custom vectors and matrix classes, but we quickly decided against that since it would increase the time for development and testing. GLM provides the functionality and integration with OpenGL we require in a library.
+
+
+Glad - provides pointers to the OpenGL framework
+
+We needed a function loader and we decided on GLAD. GLAD generates and provides function declaration and loaded function pointers used to allow access to the OpenGL functions since not all functions are available to all programs. That access depends on the operating system, graphics driver, and OpenGL implementation so without GLAD we would need to deal with platform specific methods to use OpenGL function pointers. GLAD provides access to them while reducing complexity and increasing portability.
+
+There is one other alternative that we considered and that was GLEW (OpenGL Extension Wrangler Library). It provides access to OpenGL functions. We decided to go with GLAD over Glew because it allows us to generate a loader for a specific OpenGL version and extension. 
+
+SDL3 (Simple DirectMedia Layer) - Handle player input, window events, and audio
+
+SDL3 is a cross-platform development library that provides functionality for interacting with operating systems and hardware. Game development has functionality that is necessary for running a game but isn’t directly tied to the game’s internal logic which SDL3 handles. The game engine needs to interact both with the player and parts of the computer it is running on such as window events, input, audio, and more. SDL3 allows us to not have to implement separate operating system specific functionality and keep API consistent.
+
+The alternatives included GLFW and SFML. GLFW is focused on windows and input but less so when it comes to audio. SFML provides graphics, audio, and input but would give us less control over our own renderer.
+
+Assimp (Open Asset Import Library) - To be able to load in assets
+
+Assimp is an asset importing library designed to import 3D models and their associated data from various asset formats. Assets from external software, such as 3D modeling applications, need to be converted into a format the game engine can understand and use which Assimp does for us. Without a way to import 3D models using an asset import library, we would need to implement separate parsers for every model format we want to support since different 3D modeling software files use different formats.
+
+Alternative asset importing libraries are gITF, FBX SDX, or OBJ only loaders. We decided against gIFT, even though it has a strong ecosystem and is modern, because its very specialized and limits the formats our engine can import. FBX SDK does provide support for Autodesk but introduces dependencies on that ecosystem in which licensing is expensive. An OBJ only loader is simple, but it also limits the formats and asset information that would be available to our engine. 
+
+stb_image
+
+We need a way for our game engine to load textures and apply them onto 3D models and stb_image provides that way. It is a lightweight image loading library. It will convert image files that aren’t immediately usable into raw pixel data so that it can be used by OpenGL. It supports common image formats such as PNG, JPEG, GIF, BMP, and TGA. 
+
+
+Alternatives to stb_image are FreeImage and SDL_image. FeeImage is larger and does provide lots of image format support. SDL_image is an extension library for SDL which we already use. We decided to go with stb_image over the alternatives since is it is relatively small and easy to integrate and it allows us to control when image decoding happens and how that data is stored and uploaded. 
+
+## Implementation
+
+The current prototype demonstrates the central architecture for the proposed game engine. It creates an SDL3 window and OpenGL context, compiles the vertex and fragment shaders, initializes the ECS, creates a camera and a set of cube meshes, and repeatedly processes input, updates the scene, renders the meshes, and draws the editor interface. CMake supplies the build dependencies and links SDL3, Assimp, and Dear ImGui into the engine library, or fetch it when it is not already available so that the prototype remains buildable across the supported environments ([#66](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/66)).
+
+The ECS foundation is established by the entity manager and the generic component manager in `prototype/engine/include/ecs_core`. An entity is represented by a numeric ID, component storage is organized by component type, and component pools store each component by entity ID. The component manager also provides `AddComponent`, `GetComponent`, `HasComponent`, and `GetEntitiesWith` operations, allowing systems to find entities that contain a particular combination of components. This implementation gives the prototype an extensible and data oriented base: gameplay code, rendering code, and editor code can all work with entities and typed components ([#63](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/63)).
+
+The `ModelLoader` in `prototype/engine/include/renderer/model_loader.hpp` and `prototype/engine/src/model_loader.cpp` owns mesh setup and rendering operations. Dear ImGui is initialized together with the SDL3 and OpenGL backends ([#67](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/67)). It currently presents a main menu bar with an FPS counter and editor controls, and SDL events are passed to ImGui before scene input so that mouse interaction in the interface does not unintentionally affect the 3D viewport.
+
+The mesh and transform path is the primary render demonstration in the prototype. The `Mesh` component and the cube vertex and index data in `prototype/engine/include/components/mesh.hpp` ([#82](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/82)). Each mesh stores vertices, triangle indices, a color, and OpenGL buffer and vertex-array IDs. The prototype creates 100 cube entities, each with a `Transform` and `Mesh`, and distributes them into a grid with varied positions and colors. `ModelLoader::SetupMesh` uploads each mesh's positions and normals to vertex buffer objects and its triangles to an element buffer object, while `ModelLoader::DrawMesh` combines the entity transform with the active camera's view and projection matrices and draws the indexed triangles. The prototype currently demonstrates cube rendering from explicitly defined cube geometry, the `LoadModel` entry point is also prepared for Assimp-based model import as that feature is extended.
+
+The editor interaction is implemented through the ImGui menu-bar interface ([#84](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/84)). The Insert menu creates a new cube entity and assigns it a transform and mesh, and the Manipulate menu lets the user select an entity by id number and adjust its position, rotation, and scale values. These edits update the entity's `Transform` component directly, so the next frame is derived from the component values and drawn at the updated location. The prototype also displays the live frame rate, making the build useful not only for visual validation but also for measuring renderer and ECS behavior as the scene grows.
+
+The camera portion of the build combines the `Camera`, `OrbitCamera`, `ActiveCamera`, and `Transform` components ([#92](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/92)). The active camera entity stores field of view and near/far plane values, while the orbit component stores the target, distance, yaw, pitch, and sensitivity settings. The orbit camera system polls mouse button, motion, and wheel events: left-drag rotates the camera, right-drag pans its target, and scrolling changes the distance. On every frame, the system updates the camera's world position and recalculates the view and perspective projection matrices according to the current viewport dimensions. The same active camera data is then passed to `ModelLoader::DrawMesh`, keeping camera behavior and mesh rendering connected through ECS components rather than global renderer state, allowing camera behavior and usage to be flexible as more types are implemented and active camera functionality allows the renderer to switch between multiple cameras and types if necessary.
+
+
 
 ### Diagrams
 
@@ -124,6 +205,26 @@ stb_image - Provides a more practical way to render textures onto meshes
 ![System Context Diagram](../docs/design/Diagrams/system-context-diagram.png)
 
 *Figure 2 - System context of the proposed game engine framework. The diagrame illustrates the primary users as well as their interaction with both the game engine and the game demo*
+\
+\
+\
+\
+\
+![Loop Cycle Diagram](../docs/design/Diagrams/loop_cycle.png)
+
+*Figure 3 - Loop cycle diagram of the engine is going to run its rendering system frame rate and states. The diagram illustrates a step by step sequence of the process that is going to take place when the renderer is running.*
+
+The first node that you see is time synchronization. What this is going to do is the engine will force the computer running the engine to render the frames at a fixed interval of time. Some computers that run this engine can make calculation too fast or too slow. This causes the engine to either run too fast or too slow. So adding fixed time interval will fix that issue so the engine can run consistently on most the computer it runs on. To get into specifics, the engine will grab a resolution clock from the operating system and perform a time interval calcuation to use as a small cooldown before updating the next frame.
+
+Input processing grabs the input from the user and uses that signal to update certain parts of the engine. For example, if the player clicks some buttons on the interface, looks around using the camera, or exits the application. The engine will grab the user input state from the operating system and send that signal to their respective parts of the engine. The signal is passed through one time, the engine doesn't read when an input was released, it only reads when an input is pressed.
+
+Fixed Simulation works similarly to time synchronization. This node make sure the objects that are being updated in the engine world are stable and consistent with various hardware. Basically, this part of the loop cycle will grab the time interval from the time synchronization calculation and multiply that value with the calculation being used to update various objects in the engine.
+
+Collision update is a simple node that bascially checks if there is objects touching or overlapping eachother. The engine will recognize this if the object is touching a bounding box. This bounding box will stop object from going through another object. If there is no bounding box, the object will keep moving.
+
+Frame rendering is where the engine will render all the objects. This is the final step where it basically puts all the previous steps together and runs all at the same time.
+
+
 
 ### Specification and design documents
 
@@ -138,43 +239,61 @@ stb_image - Provides a more practical way to render textures onto meshes
 
 | Issue | Type | Activity | Parent | Owner | Sprint |
 |---|---|---|---|---|---|
-| #9  | task | Window and Renderer | [story:https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/32] | Isaiah | Sprint 2 |
-| #10  | task/documentation  | Draft Introduction Background  |   | Brandon  | Sprint 1  |
-| #11  | task/documentation  | Draft Problem & Difference  |   | Brian  | Sprint 1  |
-| #12  | task | Fill the cover fields  |   | Brain  | Sprint 1  |
-| #16  | task | Absract Documentation  |   | Homan  | Sprint 1  |
-| #24  | epic | Game Engine  | [story:https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/24]  | Isaiah  | Sprint 3  |
-| #25  | user-story | Game Demo  | [story:https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/25] | Isaiah  | Sprint 3  |
-| #26  | user-story | Implement enemies  | [story:https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/25]  | Isaiah  | Sprint 3  |
-| #27  | user-story  | Create gameplay loop  | [story:https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/25]  | Isaiah  | Sprint 3  |
-| #28  | user-story  | Implement player inputs and interaction>  | [story:https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/25]  | Isaiah  | Sprint 3  |
-| #29  | user-story  | Implement world building  | [story:https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/25]  | Isaiah  | Sprint 3  |
-| #30  | user-story  | Implement ECS architecture  | [story:https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/24]  | Isaiah  | Sprint 3  |
-| #31  | user-story  | Demonstrate muliplatform compilation  | [story:https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/24]  | Isaiah  | Sprint 3  |
-| #32  | user-story  | Create real time render system  | [story:https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/24]  | Isaiah  | Sprint 3  |
-| #33  | user-story  | Implement visual editor  | [story:https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/24]  | Isaiah  | Sprint 3  |
-| #34  | task/documentation  | Write Related Work  |   | Isaac  | Sprint 1  |
-| #35  | task/documentation  | Write Goals and Objectives  |   | Isaiah  | Sprint 1  |
-| #36  | task/documentation  | Write Problem Statements  |   | Brian  | Sprint 1  |
-| #40  | task/documentation  | Revise Section 0 and 1  |   | Isaac  | Sprint 1  |
-| #44  | documentation  | Fixing section 2 and 4  |   | Isaiah  | Sprint 2  |
-| #46  | task  | Setting Up CMake environment  | [story:https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/46]  | Homan  | Sprint 2  |
-| #47  | documentation  | System Context Diagram  |   | Isaac  | Sprint 2  |
-| #48  | documentation  | Architecture Diagram  |   | Brandon  | Sprint 2  |
-| #49  | documentation  | Specification Requiremnts  |   | Isaiah  | Sprint 2  |
-| #50  | documentation  | Revise Sprint 1  |   | Isaac  | Sprint 2 |
-| #54  | documentation  | Fixing spacing Proposal.md  |   | Isaiah  | Sprint 3  |
-| #57  | task  | Updating environment  |   | Homan  | Sprint 3  |
-| #58  | task  | Add choices in environment list  |   | Isaiah  | Sprint 3  |
-| #61  | documentation  | Updating Proposal with issues  |   | Isaiah  | Sprint 3  |
-| #63  | task  | Implement Basic ECS system  | [story:https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/30]  | Homan  | Sprint 3  |
-| #64  | task  | Environment Folder Organization  |   | Brandon  | Sprint 3  |
-| #66  | task  | Link SDL3 and Assimp into machine code  | [story:https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/31]  | Homan  | Sprint 3  |
-| #67  | task  | Import ImGui and basic UI  | [story:https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/33]  | Isaac  | Sprint 3  |
-| #70  | bug/enhancement  | Add files for implementation  |   | Homan  | Sprint 3  |
-| #74  | task  | Section 4 Fixes  |   | Isaiah  | Sprint 3  |
-| #80  | documention  | Added system-context-diagram to section 4  |   | Isaac  | Sprint 4  |
-
+| [#9](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/9)  | task | Window and Renderer | [#32](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/32) | Isaiah | Sprint 2 |
+| [#10](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/10)  | task/documentation  | Draft Introduction Background  |   | Brandon  | Sprint 1  |
+| [#11](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/11)  | task/documentation  | Draft Problem & Difference  |   | Brian  | Sprint 1  |
+| [#12](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/12)  | task | Fill the cover fields  |   | Brain  | Sprint 1  |
+| [#16](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/16)  | task | Absract Documentation  |   | Homan  | Sprint 1  |
+| [#24](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/24)  | epic | Game Engine |  | Isaiah  | Sprint 3  |
+| [#25](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/25)  | epic | Game Demo |  | Isaiah  | Sprint 3  |
+| [#26](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/26)  | user-story | Implement enemies  | [#25](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/25)  | Isaiah  | Sprint 3  |
+| [#27](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/27)  | user-story  | Create gameplay loop  | [#25](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/25)  | Isaiah  | Sprint 3  |
+| [#28](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/28)  | user-story  | Implement player inputs and interaction>  | [#25](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/25)  | Isaiah  | Sprint 3  |
+| [#29](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/29)  | user-story  | Implement world building  | [#25](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/25)  | Isaiah  | Sprint 3  |
+| [#30](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/30)  | user-story  | Implement ECS architecture  | [#24](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/24)  | Isaiah  | Sprint 3  |
+| [#31](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/31)  | user-story  | Demonstrate muliplatform compilation  | [#24](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/24)  | Isaiah  | Sprint 3  |
+| [#32](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/32)  | user-story  | Create real time render system  | [#24](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/24)  | Isaiah  | Sprint 3  |
+| [#33](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/33)  | user-story  | Implement visual editor  | [#24](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/24)  | Isaiah  | Sprint 3  |
+| [#34](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/34)  | task/documentation  | Write Related Work  |   | Isaac  | Sprint 1  |
+| [#35](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/35)  | task/documentation  | Write Goals and Objectives  |   | Isaiah  | Sprint 1  |
+| [#36](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/36)  | task/documentation  | Write Problem Statements  |   | Brian  | Sprint 1  |
+| [#40](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/40)  | task/documentation  | Revise Section 0 and 1  |   | Isaac  | Sprint 1  |
+| [#44](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/44)  | documentation  | Fixing section 2 and 4  |   | Isaiah  | Sprint 2  |
+| [#46](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/46)  | task  | Setting Up CMake environment  | [#32](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/32)  | Homan  | Sprint 2  |
+| [#47](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/47)  | documentation  | System Context Diagram  |   | Isaac  | Sprint 2  |
+| [#48](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/48)  | documentation  | Architecture Diagram  |   | Brandon  | Sprint 2  |
+| [#49](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/49)  | documentation  | Specification Requiremnts  |   | Isaiah  | Sprint 2  |
+| [#50](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/50)  | documentation  | Revise Sprint 1  |   | Isaac  | Sprint 2 |
+| [#54](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/54)  | documentation  | Fixing spacing Proposal.md  |   | Isaiah  | Sprint 3  |
+| [#57](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/57)  | task  | Updating environment  |   | Homan  | Sprint 3  |
+| [#58](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/58)  | task  | Add choices in environment list  |   | Isaiah  | Sprint 3  |
+| [#61](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/61)  | documentation  | Updating Proposal with issues  |   | Isaiah  | Sprint 3  |
+| [#63](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/63)  | task  | Implement Basic ECS system  | [#30](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/30)  | Homan  | Sprint 3  |
+| [#64](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/64)  | task  | Environment Folder Organization  |   | Brandon  | Sprint 3  |
+| [#66](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/66)  | task  | Link SDL3 and Assimp into machine code  | [#31](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/31)  | Homan  | Sprint 3  |
+| [#67](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/67)  | task  | Import ImGui and basic UI  | [#33](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/33)  | Isaac  | Sprint 3  |
+| [#70](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/70)  | bug/enhancement  | Add files for implementation  |   | Homan  | Sprint 3  |
+| [#74](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/74)  | task  | Section 4 Fixes  |   | Isaiah  | Sprint 3  |
+| [#76](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/76)  | enhancement  | Adding C++ Prototype detection for CI  |  | Isaiah  | Sprint 3  |
+| [#78](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/78)  | documentation  | Update main branch with develop branch |  | Brian  | Sprint 4  |
+| [#80](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/80)  | documention  | Added system-context-diagram to section 4  |   | Isaac  | Sprint 4  |
+| [#82](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/82)  | task  | Create basic mesh component functionality | [#33](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/33)  | Homan  | Sprint 4  |
+| [#86](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/86)  | documention  | Prose in §1.2 proposal | | Brandon  | Sprint 4  |
+| [#87](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/87)  | documention  | Prose in §4 Specs and §4 Design | | Brandon  | Sprint 4  |
+| [#88](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/88)  | documention  | Prose in §4 Environment   |  | Brandon  | Sprint 4  |
+| [#89](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/89)  | documention  | Prose in §4 Diagrams   |  | Brandon  | Sprint 4  |
+| [#90](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/90)  | documention  | §4 Implementation Section |   | Isaac  | Sprint 4  |
+| [#91](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/91)  | documention  | §5 Outcomes and §6 Timeline  |  | Brandon  | Sprint 4  |
+| [#92](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/92)  | task  | Camera component and Controls  | [#32](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/32)  | Isaac  | Sprint 4  |
+| [#93](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/93)  | task  | Scene lighting functionality  | [#32](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/32)  | Isaac  | Sprint 4  |
+| [#94](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/94)  | documentation  | Updating READ.md for Windows Environment setup  | | Isaiah  | Sprint 4  |
+| [#96](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/96)  | enhancement  | Reorganizing the Codebase and Folder Hierarchy   | | Isaiah  | Sprint 4  |
+| [#97](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/97)  | task  | Texture Parser   | [#32](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/32)  | Isaiah  | Sprint 4  |
+| [#100](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/100)  | documention  | Add Detail to §4 Introduction  |  | Brian  | Sprint 4  |
+| [#101](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/101)  | task  | Implement Loop Cycle System  | [#32](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/32) | Isaiah  | Sprint 4  |
+| [#105](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/105)  | documention  | Update to-word and link formatting  |  | Isaac  | Sprint 4  |
+| [#107](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/107)  | documention  | Add §4 Loop Cycle Diagram and Prose  |  | Isaiah  | Sprint 4  |
+| [#108](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/108)  | documentation | Add §7 AI Usage |  | Isaac  | Sprint 4  |
 
 ## 5. Project Outcomes
 
@@ -213,22 +332,13 @@ the system actually get built next semester?"〉
 
 ## 7. AI Usage
 
-> Per the course AI policy (see the syllabus, Use of AI Tools), disclose the
-> AI tools used in preparing this proposal and the prototype: which tools,
-> for what tasks (e.g., code generation, test writing, debugging,
-> diagramming), and approximately what fraction of each artifact was
-> AI-assisted.
->
-> Reminder: the prose of this proposal must be your own writing. You remain
-> fully responsible for the correctness of all AI-assisted work, including
-> the prototype code.
+ChatGPT: Assisted with outlining and brainstorming for Sections 0 and 1 of the proposal, game engine and demo design specification documents, and loop cycle diagram prose. The initial drafts of the proposal's prose and documents were written by team members and subsequently revised.
 
-〈Your disclosure. Naming the tool is not disclosure — name what it drafted,
-what fraction of each artifact was AI-assisted, and how you verified it.〉
+Gemini: Assisted with debugging the linking of the SDL3 and Assimp libraries and with configuring the CI YAML file to detect CMake. The team thoroughly reviewed all generated output to understand the code and ensure it met the requirements. The output was then tested to verify that it functioned correctly.
 
 ## 8. References
 
-[1] https://www.gamesindustry.biz/what-is-the-best-game-engine-is-unity-the-right-game-engine-for-you. Oct 11, 2026
-[2] https://monogame.net/. Oct 11, 2026
-[3] https://www.flecs.dev/flecs/. Oct 11, 2026
-[4] https://github.com/skypjack/entt. Oct 11, 2026
+[1] https://www.gamesindustry.biz/what-is-the-best-game-engine-is-unity-the-right-game-engine-for-you. Oct 11, 2026\
+[2] https://monogame.net/. Oct 11, 2026\
+[3] https://www.flecs.dev/flecs/. Oct 11, 2026\
+[4] https://github.com/skypjack/entt. Oct 11, 2026\s
