@@ -204,7 +204,7 @@ The camera portion of the build combines the `Camera`, `OrbitCamera`, `ActiveCam
 
 *Figure 2 - System context of the proposed game engine framework. The diagrame illustrates the primary users as well as their interaction with both the game engine and the game demo*
 
-### Specification and design documents
+### Specs and Design Documents
 
 | Document | Kind | Covers | Issues |
 |---|---|---|---|
@@ -213,7 +213,7 @@ The camera portion of the build combines the `Camera`, `OrbitCamera`, `ActiveCam
 | docs/specs/game-engine.md | specification | game engine requirements | #49 |
 | docs/specs/game-demo.md | specification | game demo requirements | #49 |
 
-### System Context Design
+**System Context Design**
 
 **System Context**
 
@@ -232,9 +232,11 @@ The input System receives and processes player input events through input pollin
 The asset manager loads and manages textures, models, shaders, and other resources. It is located in the engine source.
 
 The OS/Platform layer provides access to operating system services and hardware interfaces. It is located in the engine source.
-
-
-### Architecture Design
+\
+\
+\
+\
+**Architecture Design**
 
 The proposed project consists of two primary components: the Game Engine and the Game Demo, as well as an Editor application for the engine. These systems form a lightweight game engine framework to provide developers with the core foundation to develop games.
 
@@ -257,8 +259,11 @@ The platform services and APIs handles platform and API related functions like i
 The game demo demonstrates the game engine through playable application. It provides a way to test the functionality of the features and how they work together.
 
 The scene dditor provides development tools for creating and configuring game content and levels.
-
- ### Game Engine Specification
+\
+\
+\
+\
+**Game Engine Specification**
 
 **In scope.**
 
@@ -319,8 +324,11 @@ Automated tests demonstrate that ECS systems process eligible entities correctly
 The engine runs the demo's required simulation and rendering stages in the agreed order.
 
 The engine builds and runs on the agreed reference configuration using the selected OpenGL version.
-
-### Game Demo Specification
+\
+\
+\
+\
+**Game Demo Specification**
 
 **In scope.**
 
@@ -385,7 +393,6 @@ Each benchmark run records entity count, simulation update time, and frame time.
 The demo runs on the agreed reference configuration without reproducible crashes during the acceptance test.
 
 The demo's tests and the required repository checks pass.
-
 
 
 ### Planned activities — the work items
