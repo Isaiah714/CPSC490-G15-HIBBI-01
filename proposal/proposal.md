@@ -91,7 +91,7 @@ Our game engine hopes to solve those problems. Our specialized game engine hopes
   - Objective 2.1: Implement ECS architecture for the engine. [Story: #30](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/30)
   - Objective 2.2: Demonstrate multiplatform compilation for at least Mac, Windows, and Linux. [Story: #31](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/31)
   - Objective 2.3: Create an adaptable real time render system. [Story: #32](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/32)
-  - Objective 2.4: Implement visual editor to import models, create objects, and design the game world. [Story: #3333](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/33)
+  - Objective 2.4: Implement visual editor to import models, create objects, and design the game world. [Story: #33](https://github.com/Isaiah714/CPSC490-G15-HIBBI-01/issues/33)
 
 ## 3. Proposed Approaches
 
