@@ -212,10 +212,6 @@ The camera portion of the build combines the `Camera`, `OrbitCamera`, `ActiveCam
 | docs/design/architecture.md | design | architechture diagrams | #48 |
 | docs/specs/game-engine.md | specification | game engine requirements | #49 |
 | docs/specs/game-demo.md | specification | game demo requirements | #49 |
-/
-/
-/
-/
 
 **System Context Design**
 
