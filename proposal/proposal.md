@@ -332,7 +332,7 @@ the system actually get built next semester?"〉
 
 ## 7. AI Usage
 
-ChatGPT: Assisted with outlining and brainstorming for Sections 0 and 1 of the proposal, as well as with the game engine and demo design specifications. The initial drafts of the proposal's prose and documents were written by team members and subsequently revised.
+ChatGPT: Assisted with outlining and brainstorming for Sections 0 and 1 of the proposal, game engine and demo design specification documents, and loop cycle diagram prose. The initial drafts of the proposal's prose and documents were written by team members and subsequently revised.
 
 Gemini: Assisted with debugging the linking of the SDL3 and Assimp libraries and with configuring the CI YAML file to detect CMake. The team thoroughly reviewed all generated output to understand the code and ensure it met the requirements. The output was then tested to verify that it functioned correctly.
 
