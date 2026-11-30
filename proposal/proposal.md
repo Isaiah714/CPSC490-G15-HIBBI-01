@@ -332,18 +332,9 @@ the system actually get built next semester?"〉
 
 ## 7. AI Usage
 
-> Per the course AI policy (see the syllabus, Use of AI Tools), disclose the
-> AI tools used in preparing this proposal and the prototype: which tools,
-> for what tasks (e.g., code generation, test writing, debugging,
-> diagramming), and approximately what fraction of each artifact was
-> AI-assisted.
->
-> Reminder: the prose of this proposal must be your own writing. You remain
-> fully responsible for the correctness of all AI-assisted work, including
-> the prototype code.
+ChatGPT: Assisted with outlining and brainstorming for Sections 0 and 1 of the proposal, game engine and demo design specification documents, and loop cycle diagram prose. The initial drafts of the proposal's prose and documents were written by team members and subsequently revised.
 
-〈Your disclosure. Naming the tool is not disclosure — name what it drafted,
-what fraction of each artifact was AI-assisted, and how you verified it.〉
+Gemini: Assisted with debugging the linking of the SDL3 and Assimp libraries and with configuring the CI YAML file to detect CMake. The team thoroughly reviewed all generated output to understand the code and ensure it met the requirements. The output was then tested to verify that it functioned correctly.
 
 ## 8. References
 
