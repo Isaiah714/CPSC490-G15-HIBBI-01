@@ -22,6 +22,7 @@
 
 #include "engine/include/core_system/orbit_camera_system.hpp"
 #include "engine/include/core_system/window.hpp"
+#include "engine/include/core_system/loop_cycle.hpp"
 
 #include <iostream>
 #include <fstream>
@@ -40,14 +41,6 @@
  *  - Isaiah 
  */
 
- /**
-  * Code labeled for loop cycle will get moved
-  * into the loop cycle file when the it is 
-  * implemented successfully
-  * 
-  *  - Isaiah 
-  */
-
 int main() {
 
     SDL_Window * window = nullptr;
@@ -58,11 +51,6 @@ int main() {
     unsigned int shaderProgram = Shader::createShader(
                                 "assets/shaders/vertex_shader.glsl",
                                 "assets/shaders/fragment_shader.glsl");
-    
-    //=--------------For loop cycle eventually--------------=//
-    bool isRunning = true;
-    SDL_Event event;
-    //=-----------------------------------------------------=//
     
     //=--------------TEST BLOCK--------------=//
     // Initialize entity manager and create 100 cube entities
@@ -111,80 +99,16 @@ int main() {
     }
     //=--------------------------------------=//
 
-    //=--------------For loop cycle eventually--------------=//
-    // Variable needed for delta time
-    Uint64 lastTime = SDL_GetTicks();
-
-    while (isRunning) {
-        // Gives frame rate independency, prevents hardware from speeding up animations.
-        Uint64 currentTime = SDL_GetTicks();
-        float deltaTime = (currentTime - lastTime) / 1000.0f;
-        lastTime = currentTime;
-        while (SDL_PollEvent(&event)) {
-            ImGui_ImplSDL3_ProcessEvent(&event);
-            // Capture mouse inputs
-            if (!ImGui::GetIO().WantCaptureMouse || event.type == SDL_EVENT_MOUSE_MOTION || event.type == SDL_EVENT_MOUSE_BUTTON_UP) {
-                // Process mouse inputs for orbital camera system
-                orbitCameraSystem.ProcessEvent(components, event);
-            }
-            if (event.type == SDL_EVENT_QUIT) {
-                isRunning = false;
-            }
-            if (event.type == SDL_EVENT_KEY_DOWN) {
-                if (event.key.key == SDLK_ESCAPE) {
-                    isRunning = false; // Press ESC to quit
-                }
-            }
-        }
-
-    //=-----------------------------------------------------=//
-
-        //=--------------TEST BLOCK--------------=//
-        // Get current window size and pass to camera data
-        int drawableWidth = 0;
-        int drawableHeight = 0;
-        SDL_GetWindowSizeInPixels(window, &drawableWidth, &drawableHeight);
-        glViewport(0, 0, drawableWidth, drawableHeight);
-        
-        // Update the orbital camera system
-        orbitCameraSystem.Update(components, drawableWidth, drawableHeight);
-        // Get all entities to give a simple rotation animation
-        auto entities = components.GetEntitiesWith<Transform, Mesh>();
-        int i = 0;
-        float totalTime = currentTime * 0.001f;
-        for(Entity entity : entities) {
-            auto & transform = components.GetComponent<Transform>(entity);
-
-            transform.xRot += 10.0f * deltaTime;
-            transform.yRot += 35.0f * deltaTime;
-            transform.zRot += std::sin(totalTime + i) * 0.0003f;
-
-            i++;
-        }
-        //=--------------------------------------=//
-
-        glClearColor(0.12f, 0.20f, 0.25f, 1.0f);
-        glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
-        glUseProgram(shaderProgram);
-        
-        //=--------------TEST BLOCK--------------=//
-        // Get the active camera or throw error if there is none
-        const std::vector<Entity>& camera = components.GetEntitiesWith<Camera, ActiveCamera, Transform>();
-        if (camera.empty()) throw std::invalid_argument("No active camera exists!");
-        // Model matrix with cube rotated 45 degrees
-        // Get all entities with transform components, and render them
-        for (Entity entity : entities) {
-            auto& transform = components.GetComponent<Transform>(entity);
-            auto& mesh = components.GetComponent<Mesh>(entity);
-
-            modelLoader.DrawMesh(transform, mesh, components.GetComponent<Camera>(camera[0]));
-        }
-        //=--------------------------------------=//
-
-        GuiInterface::displayInterface(manager, components, modelLoader, entities);
-
-        SDL_GL_SwapWindow(window);
-    }
+    // Run the main loop cycle until the window is closed
+    LoopCycle::Context loopContext{
+        window,
+        shaderProgram,
+        manager,
+        components,
+        modelLoader,
+        orbitCameraSystem
+    };
+    LoopCycle::loop(loopContext);
 
     GuiInterface::destroyInterface();
     SDL_GL_DestroyContext(glContext);
