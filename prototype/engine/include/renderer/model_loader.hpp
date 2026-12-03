@@ -35,4 +35,6 @@ class ModelLoader {
         
         //Just a way to cached all the models so it's slightlymore optimized
         std::unordered_map<std::string, MeshStorage> modelDictionary;
+        //same thing for textures
+        std::unordered_map<std::string, MeshStorage> textureDictionary;
 };

@@ -68,18 +68,16 @@ void ModelLoader::LoadModel(const std::string& path, Mesh& mesh) {
                     modelDictionary[path].vertices.push_back(importedMesh->mNormals[j].z);
 
                     // UV
-                    /*
                     if (importedMesh->HasTextureCoords(0))
                     {
-                        vertices.push_back(importedMesh->mTextureCoords[0][j].x);
-                        vertices.push_back(importedMesh->mTextureCoords[0][j].y);
+                        modelDictionary[path].vertices.push_back(importedMesh->mTextureCoords[0][j].x);
+                        modelDictionary[path].vertices.push_back(importedMesh->mTextureCoords[0][j].y);
                     }
                     else
                     {
-                        vertices.push_back(0.0f);
-                        vertices.push_back(0.0f);
+                        modelDictionary[path].vertices.push_back(0.0f);
+                        modelDictionary[path].vertices.push_back(0.0f);
                     }
-                    */
                 }
 
                 // Indices
@@ -117,12 +115,16 @@ void ModelLoader::SetupMesh(Mesh& mesh) {
     glBufferData(GL_ELEMENT_ARRAY_BUFFER, mesh.indices->size() * sizeof(unsigned int), mesh.indices->data(), GL_STATIC_DRAW);
 
     // Pass vertex position attribute with span and size matching the cube vertex layout
-    glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 6 * sizeof(float), (void*) 0);
+    glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 8 * sizeof(float), (void*) 0);
     glEnableVertexAttribArray(0);
 
     // Pass vertex normal attribute with span and size matching the cube normal layout
-    glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, 6 * sizeof(float), (void*)(3 * sizeof(float)));
+    glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, 8 * sizeof(float), (void*)(3 * sizeof(float)));
     glEnableVertexAttribArray(1);
+
+    // Pass UV
+    glVertexAttribPointer(2, 2, GL_FLOAT, GL_FALSE, 8 * sizeof(float), (void*)(6 * sizeof(float)));
+    glEnableVertexAttribArray(2);
 
     glBindBuffer(GL_ARRAY_BUFFER, 0);
 
